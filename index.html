@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <title>全球宏观周期罗盘 · Global Macro Compass</title>
+  <meta name="description" content="全球多资产双层解耦温度计、6大跨资产连锁反应沙盘、权威财经政策四级拆解与稳健周期配置风控终端（iOS PWA · 全公开可查证数据）" />
+  <meta name="theme-color" content="#080A0D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="宏观罗盘" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- Top Sticky Bar -->
+    <header class="top-bar">
+      <div class="top-bar-row">
+        <div class="brand-wrap">
+          <img src="./icons/icon-192.svg" alt="宏观罗盘图标" class="brand-icon" />
+          <div class="brand-text">
+            <h1>全球宏观周期罗盘</h1>
+            <div class="sync-meta">
+              <span id="syncDot" class="sync-dot"></span>
+              <span id="syncText" class="mono">数据加载中...</span>
+            </div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="btnLiveRefresh" class="btn-refresh" type="button" aria-label="一键实时更新">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+            <span>一键更新</span>
+          </button>
+          <button id="btnOpenAudit" class="btn-icon" type="button" title="文档审校与方法论" aria-label="方法论与文档审校说明">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </button>
+          <button id="btnOpenSettings" class="btn-icon" type="button" title="设置与可选AI" aria-label="设置与可选AI">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Tab Container -->
+    <main class="main-content">
+      <section id="tab-overview" class="tab-panel active" aria-label="双层温度计总览"></section>
+      <section id="tab-data" class="tab-panel" aria-label="全球公开数据看板"></section>
+      <section id="tab-chains" class="tab-panel" aria-label="六大跨资产连锁反应沙盘"></section>
+      <section id="tab-news" class="tab-panel" aria-label="全球权威财经政策拆解"></section>
+      <section id="tab-strategy" class="tab-panel" aria-label="投资建议与风控红线"></section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" aria-label="主导航">
+      <div class="bottom-nav-inner">
+        <button class="nav-btn active" data-tab="overview" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+          </svg>
+          <span>温度总览</span>
+        </button>
+        <button class="nav-btn" data-tab="data" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span>公开数据</span>
+        </button>
+        <button class="nav-btn" data-tab="chains" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3"/>
+            <circle cx="18" cy="12" r="3"/>
+            <circle cx="6" cy="18" r="3"/>
+            <line x1="8.7" y1="7.3" x2="15.3" y2="10.7"/>
+            <line x1="15.3" y1="13.3" x2="8.7" y2="16.7"/>
+          </svg>
+          <span>连锁传导</span>
+        </button>
+        <button class="nav-btn" data-tab="news" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+            <path d="M10 6h8"/><path d="M10 10h8"/><path d="M10 14h4"/>
+          </svg>
+          <span>事件拆解</span>
+        </button>
+        <button class="nav-btn" data-tab="strategy" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>策略风控</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Sheet 1: 12-Doc Audit & Methodology Drawer -->
+  <div id="sheetAudit" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="auditTitle">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h2 id="auditTitle">方法论与 12 份文档删减审校说明</h2>
+        <button class="btn-icon" data-close-sheet="sheetAudit" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div id="auditBody" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Sheet 2: Settings (BYOK AI + Optional GitHub Actions Dispatch) -->
+  <div id="sheetSettings" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h2 id="settingsTitle">实时同步与可选 AI 增强设置</h2>
+        <button class="btn-icon" data-close-sheet="sheetSettings" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="sheet-body">
+        <p style="margin-top:0;font-size:12px;color:var(--text-secondary);">
+          所有核心温度计、公开数据与四级事件规则引擎均<strong>完全免费、免密钥运行</strong>。下方选项仅存于你的 iPhone 本地 <span class="mono">localStorage</span>，不会上传至任何第三方服务器。
+        </p>
+
+        <div class="audit-block">
+          <h3>1. 可选：个人免费 AI Key（深度拆解突发新闻）</h3>
+          <div class="field-group">
+            <label for="cfgAiProvider">模型提供商</label>
+            <select id="cfgAiProvider" class="field-select">
+              <option value="gemini">Google Gemini（支持免费额度）</option>
+              <option value="deepseek">DeepSeek API</option>
+              <option value="openai">OpenAI / 自定义兼容接口</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="cfgAiKey">API Key（仅保存在本机浏览器）</label>
+            <input id="cfgAiKey" class="field-input mono" type="password" placeholder="留空则仅使用零费用内置规则引擎" autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label for="cfgAiModel">模型名（可选，留空用默认推荐）</label>
+            <input id="cfgAiModel" class="field-input mono" type="text" placeholder="如 gemini-2.0-flash / deepseek-chat" />
+          </div>
+        </div>
+
+        <div class="audit-block">
+          <h3>2. 可选：远程触发 GitHub Actions 全量重跑</h3>
+          <div class="field-group">
+            <label for="cfgGhToken">GitHub Fine-Grained Token（仅需 actions:write）</label>
+            <input id="cfgGhToken" class="field-input mono" type="password" placeholder="ghp_... / github_pat_...（留空则每4小时自动同步）" autocomplete="off" />
+          </div>
+          <button id="btnTriggerActions" class="btn-secondary" type="button">立即触发 GitHub 云端全量抓取（~30秒）</button>
+        </div>
+
+        <button id="btnSaveSettings" class="btn-primary" type="button">保存设置到本机</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/audit_data.js"></script>
+  <script src="./js/engines.js"></script>
+  <script src="./js/live_fetcher.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

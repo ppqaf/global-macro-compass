@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#0B0E13"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#232A36" stroke-width="4"/>
+  <!-- Outer Compass Ring -->
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#1E2633" stroke-width="18"/>
+  <!-- Temperature Arc Segments: Cold -> Neutral -> Warm -> Hot -->
+  <path d="M 116 348 A 168 168 0 0 1 138 138" fill="none" stroke="#38BDF8" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 156 122 A 168 168 0 0 1 356 122" fill="none" stroke="#10B981" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 374 138 A 168 168 0 0 1 396 348" fill="none" stroke="#D97706" stroke-width="18" stroke-linecap="round"/>
+  <!-- Inner Meridian -->
+  <circle cx="256" cy="256" r="108" fill="#11161F" stroke="#2B3445" stroke-width="3"/>
+  <!-- Cardinal Ticks -->
+  <line x1="256" y1="74" x2="256" y2="100" stroke="#C8A253" stroke-width="6" stroke-linecap="round"/>
+  <line x1="256" y1="412" x2="256" y2="438" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+  <line x1="74" y1="256" x2="100" y2="256" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+  <line x1="412" y1="256" x2="438" y2="256" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+  <!-- Compass Needle -->
+  <polygon points="256,128 280,256 256,282 232,256" fill="#D4AF37"/>
+  <polygon points="256,384 274,256 256,236 238,256" fill="#475569"/>
+  <circle cx="256" cy="256" r="16" fill="#0B0E13" stroke="#D4AF37" stroke-width="6"/>
+</svg>

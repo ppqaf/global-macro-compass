@@ -1,0 +1,46 @@
+name: Update Global Macro Data & News
+
+on:
+  schedule:
+    # 每 4 小时自动拉取一次全球最新公开宏观数据、行情历史与权威政策快讯
+    - cron: '15 */4 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/fetch_data.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-macro-data
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest public macro data & global authoritative news
+        run: python3 scripts/fetch_data.py
+
+      - name: Commit and push updated JSON snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market_data.json data/news_data.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(data): auto-update global macro & news snapshots ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
