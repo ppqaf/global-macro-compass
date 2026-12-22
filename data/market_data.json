@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22T23:09:53Z",
+  "updated_at": "2026-12-22T23:10:35Z",
   "fetch_mode": "github_actions_snapshot",
   "sources_health": {
     "yahoo_loaded": 24,
@@ -691,7 +691,7 @@
       "threshold": "1.5 万亿分水岭（文档05）"
     },
     "a_share_limit_down": {
-      "value": 8.0,
+      "value": 44.0,
       "unit": "家",
       "label": "A 股跌停家数（恐慌出清标尺）",
       "category": "cn_hk",
@@ -701,7 +701,7 @@
       "threshold": ">30 恐慌规避；<10 出清确认"
     },
     "dxy": {
-      "value": 106.1204,
+      "value": 106.12,
       "unit": "",
       "label": "美元指数 (DXY)",
       "category": "liquidity",
@@ -711,7 +711,7 @@
       "chg_1d": -0.01,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 106.1204,
+      "high_52w": 106.12,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -719,7 +719,7 @@
       "status": "live"
     },
     "usdjpy": {
-      "value": 161.61,
+      "value": 161.6,
       "unit": "",
       "label": "美元 / 日元 (USD/JPY)",
       "category": "liquidity",
@@ -729,7 +729,7 @@
       "chg_1d": -0.04,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 161.61,
+      "high_52w": 161.6,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -765,18 +765,18 @@
       "status": "live"
     },
     "btc": {
-      "value": 48615.01,
+      "value": 48594.33,
       "unit": "USD",
       "label": "比特币 (外圈流动性先行)",
       "category": "liquidity",
       "source": "Yahoo Finance (BTC-USD)",
       "url": "https://www.coingecko.com/en/coins/bitcoin",
       "as_of": "2026-12-22",
-      "chg_1d": 8.04,
-      "chg_20d": -17.45,
-      "chg_60d": -40.06,
+      "chg_1d": 8.0,
+      "chg_20d": -17.48,
+      "chg_60d": -40.08,
       "high_52w": 86489.73,
-      "dd_52w": -43.79,
+      "dd_52w": -43.81,
       "pct_5y": 19.8,
       "spark": [
         80810.57,
@@ -838,13 +838,13 @@
         47042.9,
         46416.44,
         44995.41,
-        48615.01
+        48594.33
       ],
       "symbol": "BTC-USD",
       "status": "live"
     },
     "btc_chg20d": {
-      "value": -17.45,
+      "value": -17.48,
       "unit": "%",
       "label": "BTC 20 日动量（外圈先行）",
       "category": "liquidity",
@@ -1067,7 +1067,7 @@
       "as_of": "2026-12-22"
     },
     "gold": {
-      "value": 3619.436,
+      "value": 3619.726,
       "unit": "USD/oz",
       "label": "COMEX 黄金期货 (XAU)",
       "category": "gold",
@@ -1077,7 +1077,7 @@
       "chg_1d": 0.34,
       "chg_20d": -1.0,
       "chg_60d": -12.76,
-      "high_52w": 3619.436,
+      "high_52w": 3619.726,
       "dd_52w": -33.52,
       "pct_5y": 49.6,
       "spark": [
@@ -1164,7 +1164,7 @@
       "as_of": "2026-12-22"
     },
     "real_gold": {
-      "value": 1138.2,
+      "value": 1138.3,
       "unit": "指数",
       "label": "实际金价 (名义金价 ÷ US CPI)",
       "category": "gold",
@@ -1173,17 +1173,17 @@
       "as_of": "2026-12-22"
     },
     "silver": {
-      "value": 41.838,
+      "value": 41.822,
       "unit": "USD/oz",
       "label": "COMEX 白银期货",
       "category": "gold",
       "source": "Yahoo Finance (SI=F)",
       "url": "https://finance.yahoo.com/quote/SI%3DF/",
       "as_of": "2026-12-22",
-      "chg_1d": 1.19,
+      "chg_1d": 1.15,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 41.838,
+      "high_52w": 41.822,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -1191,17 +1191,17 @@
       "status": "live"
     },
     "oil": {
-      "value": 84.327,
+      "value": 84.318,
       "unit": "USD/bbl",
       "label": "WTI 原油期货",
       "category": "gold",
       "source": "Yahoo Finance (CL=F)",
       "url": "https://finance.yahoo.com/quote/CL%3DF/",
       "as_of": "2026-12-22",
-      "chg_1d": -0.02,
+      "chg_1d": -0.03,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 84.327,
+      "high_52w": 84.318,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -1209,17 +1209,17 @@
       "status": "live"
     },
     "copper": {
-      "value": 548.135,
+      "value": 548.414,
       "unit": "USD/lb",
       "label": "COMEX 铜期货（通胀第二棒）",
       "category": "gold",
       "source": "Yahoo Finance (HG=F)",
       "url": "https://finance.yahoo.com/quote/HG%3DF/",
       "as_of": "2026-12-22",
-      "chg_1d": 0.5,
+      "chg_1d": 0.55,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 548.135,
+      "high_52w": 548.414,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -1227,7 +1227,7 @@
       "status": "live"
     },
     "gold_oil_ratio": {
-      "value": 42.92,
+      "value": 42.93,
       "unit": "倍",
       "label": "金油比 (黄金 ÷ WTI原油)",
       "category": "gold",
