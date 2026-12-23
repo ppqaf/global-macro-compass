@@ -16,7 +16,8 @@
     (function () {
       try {
         var saved = localStorage.getItem('gmc_theme_v1');
-        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        var sysLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (sysLight ? 'light' : 'dark');
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', theme === 'light' ? '#F7F5F0' : '#080A0D');
@@ -29,7 +30,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <div class="app-shell">
-    <!-- Top Sticky Bar -->
+    <!-- Top Sticky Bar: only high-frequency global actions -->
     <header class="top-bar">
       <div class="top-bar-row">
         <div class="brand-wrap">
@@ -38,7 +39,7 @@
             <h1>全球宏观周期罗盘</h1>
             <div class="sync-meta">
               <span id="syncDot" class="sync-dot"></span>
-              <span id="syncText" class="mono">数据加载中...</span>
+              <span id="syncText" class="mono">加载中...</span>
             </div>
           </div>
         </div>
@@ -59,14 +60,6 @@
             </svg>
             <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-            </svg>
-          </button>
-          <button id="btnOpenAudit" class="btn-icon" type="button" title="文档审校与方法论" aria-label="方法论与文档审校说明">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="16" y1="13" x2="8" y2="13"/>
-              <line x1="16" y1="17" x2="8" y2="17"/>
             </svg>
           </button>
           <button id="btnOpenSettings" class="btn-icon" type="button" title="设置与可选AI" aria-label="设置与可选AI">
@@ -147,44 +140,57 @@
   <div id="sheetSettings" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="sheet-panel">
       <div class="sheet-head">
-        <h2 id="settingsTitle">实时同步与可选 AI 增强设置</h2>
+        <h2 id="settingsTitle">偏好设置与可选增强</h2>
         <button class="btn-icon" data-close-sheet="sheetSettings" type="button" aria-label="关闭">✕</button>
       </div>
       <div class="sheet-body">
         <p style="margin-top:0;font-size:12px;color:var(--text-secondary);">
-          所有核心温度计、公开数据与四级事件规则引擎均<strong>完全免费、免密钥运行</strong>。下方选项仅存于你的 iPhone 本地 <span class="mono">localStorage</span>，不会上传至任何第三方服务器。
+          核心温度计、公开数据与四级规则拆解均<strong>免配置免费运行</strong>，且打开时会自动静默同步实时行情。以下可选密钥仅存于本机浏览器。
         </p>
 
         <div class="audit-block">
-          <h3>1. 可选：个人免费 AI Key（深度拆解突发新闻）</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <h3 style="margin:0;">1. 可选 AI 深度新闻拆解</h3>
+            <span id="aiStatusBadge" class="status-chip status-calm">仅用内置规则</span>
+          </div>
           <div class="field-group">
             <label for="cfgAiProvider">模型提供商</label>
             <select id="cfgAiProvider" class="field-select">
-              <option value="gemini">Google Gemini（支持免费额度）</option>
-              <option value="deepseek">DeepSeek API</option>
-              <option value="openai">OpenAI / 自定义兼容接口</option>
+              <option value="gemini">Google Gemini（免费额度可用）</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="openai">OpenAI / 兼容接口</option>
             </select>
           </div>
           <div class="field-group">
-            <label for="cfgAiKey">API Key（仅保存在本机浏览器）</label>
-            <input id="cfgAiKey" class="field-input mono" type="password" placeholder="留空则仅使用零费用内置规则引擎" autocomplete="off" />
+            <label for="cfgAiKey">API Key（填好保存后，新闻卡片自动解锁 AI 按钮）</label>
+            <input id="cfgAiKey" class="field-input mono" type="password" placeholder="留空即隐藏 AI 按钮，保持界面纯净" autocomplete="off" />
           </div>
-          <div class="field-group">
-            <label for="cfgAiModel">模型名（可选，留空用默认推荐）</label>
-            <input id="cfgAiModel" class="field-input mono" type="text" placeholder="如 gemini-2.0-flash / deepseek-chat" />
-          </div>
+          <details class="subtle-details">
+            <summary>高级选项：自定义模型名（默认已自动匹配最优模型）</summary>
+            <div class="field-group" style="margin-top:8px;">
+              <input id="cfgAiModel" class="field-input mono" type="text" placeholder="留空自动选 gemini-2.0-flash / deepseek-chat" />
+            </div>
+          </details>
         </div>
 
-        <div class="audit-block">
-          <h3>2. 可选：远程触发 GitHub Actions 全量重跑</h3>
-          <div class="field-group">
-            <label for="cfgGhToken">GitHub Fine-Grained Token（仅需 actions:write）</label>
-            <input id="cfgGhToken" class="field-input mono" type="password" placeholder="ghp_... / github_pat_...（留空则每4小时自动同步）" autocomplete="off" />
+        <details id="detailsGhActions" class="subtle-details audit-block">
+          <summary>2. 高级：远程手动触发 GitHub 云端全量同步（默认每 4 小时自动跑）</summary>
+          <div style="margin-top:10px;">
+            <div class="field-group">
+              <label for="cfgGhToken">GitHub Token（仅需 actions:write 权限）</label>
+              <input id="cfgGhToken" class="field-input mono" type="password" placeholder="github_pat_..." autocomplete="off" />
+            </div>
+            <button id="btnTriggerActions" class="btn-secondary" type="button">立即触发云端全量重跑（~30秒）</button>
           </div>
-          <button id="btnTriggerActions" class="btn-secondary" type="button">立即触发 GitHub 云端全量抓取（~30秒）</button>
-        </div>
+        </details>
 
         <button id="btnSaveSettings" class="btn-primary" type="button">保存设置到本机</button>
+        <button id="btnClearSecrets" class="btn-danger-ghost" type="button" style="display:none;">清除本机已保存密钥</button>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-hairline);display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:12px;color:var(--text-muted);">12 份规则文档去重与删减依据</span>
+          <button id="btnAuditFromSettings" class="btn-ai-mini" type="button">查看审校说明</button>
+        </div>
       </div>
     </div>
   </div>

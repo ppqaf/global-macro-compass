@@ -727,7 +727,7 @@
     {
       id: 'geo_energy',
       tag: '地缘冲突与大宗能源',
-      keywords: /\b(oil|crude|opec|middle east|iran|hormuz|ukraine|russia|war|conflict|sanction|copper|silver|commodity|energy)\b|原油|油价|地缘|冲突|中东|海峡|制裁|黄金|白银|铜|大宗商品|OPEC/i,
+      keywords: /\b(oil|crude|opec|middle east|iran|hormuz|ukraine|russia|war|conflict|sanction|copper|silver|commodity|energy)\b|原油|油价|地缘|冲突|中东|海峡|制裁|黄金|期金|白银|期银|期铜|沪铜|铜价|大宗商品|OPEC/i,
       hawkish: /\b(attack|strike|surge|jump|escalat|block|cut output|shortage|war|tension)\b|升级|冲突|飙升|断供|减产|紧缺|袭击/i,
       dovish: /\b(ceasefire|peace|talks|increase output|glut|drop|slump)\b|停火|谈判|增产|回落|缓和/i,
       stage1: (tone) => tone === 'hawkish' ? '供给端冲击推高原油与运输成本，可能引发二次通胀并触发全球金融去杠杆。' : '能源供给风险缓和，通胀尾部压力释放，利好中下游制造与全球风险偏好。',
@@ -774,10 +774,19 @@
     }
   ];
 
+  function compactDir(text) {
+    if (!text) return { label: '中性', cls: 'flat' };
+    if (/承压|杀估值|急跌|偏弱|抽血|回吐|高危/.test(text)) return { label: '承压', cls: 'down' };
+    if (/利多|受益|走强|多头|支撑|修复|偏暖|占优|避险|弹性/.test(text)) return { label: '利多', cls: 'up' };
+    if (/分化|先抑|观望|上半场/.test(text)) return { label: '分化', cls: 'warn' };
+    return { label: '中性', cls: 'flat' };
+  }
+
   function analyzeNewsItem(item, thermo) {
     const text = `${item.title || ''} ${item.summary || ''}`;
     const d = thermo.derived;
     let matched = NEWS_RULES.find((r) => r.keywords.test(text));
+    const isSpecificMacro = Boolean(matched);
     if (!matched) {
       matched = {
         id: 'macro_general',
@@ -796,21 +805,46 @@
     if (matched.hawkish && matched.hawkish.test(text)) tone = 'hawkish';
     else if (matched.dovish && matched.dovish.test(text)) tone = 'dovish';
 
-    const importance =
-      (item.source_tier === 1 || /fomc|powell|federal reserve|ecb|imf|cpi|nonfarm|payroll|政治局|央行|美联储|关税|5%/i.test(text))
-        ? '高'
-        : '中';
+    const highSignal = item.source_tier === 1 || /fomc|powell|federal reserve|ecb|imf|cpi|pce|nonfarm|payroll|treasury|yield|政治局|央行|美联储|降息|加息|关税|美债|非农|通胀/i.test(text);
+    const importance = highSignal ? '高' : '中';
+
+    // Macro relevance score for smart sorting (puts true policy/macro movers on top, hides corporate noise by default)
+    let relevanceScore = isSpecificMacro ? 65 : 25;
+    if (item.source_tier === 1) relevanceScore += 25;
+    if (highSignal) relevanceScore += 15;
+    if (tone !== 'neutral') relevanceScore += 8;
+    // Penalize single-company minor deals/intraday individual stock noise
+    if (/收购.*股权|调研.*次|人事|高管|财报季预告|股份下跌|股份上涨|科技下跌|板块走弱|涨超\d+%|跌超\d+%/i.test(text) && !highSignal) relevanceScore -= 30;
+
+    const impacts = matched.impacts(tone);
+    const stage1 = matched.stage1(tone);
+    const shortImpacts = {
+      us: compactDir(impacts.us_equity),
+      cn: compactDir(impacts.cn_hk_equity),
+      gold: compactDir(impacts.gold),
+      bond: compactDir(impacts.bonds_cash)
+    };
+
+    const isEnglish = item.lang === 'en' || !/[\u4e00-\u9fa5]/.test(item.title || '');
+    const zhSummaryLine = isEnglish
+      ? `${matched.tag}（${tone === 'hawkish' ? '偏紧警示' : tone === 'dovish' ? '偏松利多' : '政策动态'}）：${stage1}`
+      : '';
 
     return {
       ...item,
       category: matched.tag,
       categoryId: matched.id,
       tone,
-      toneLabel: tone === 'hawkish' ? '偏紧 / 风险警示' : (tone === 'dovish' ? '偏松 / 积极催化' : '中性观察'),
+      toneLabel: tone === 'hawkish' ? '偏紧 / 警示' : (tone === 'dovish' ? '偏松 / 利多' : '中性观察'),
       importance,
+      relevanceScore: clamp(relevanceScore, 0, 100),
+      isCoreMacro: relevanceScore >= 60,
+      isEnglish,
+      zhSummaryLine,
+      shortImpacts,
       breakdown: {
-        stage1: matched.stage1(tone),
-        impacts: matched.impacts(tone),
+        stage1,
+        impacts,
         ruleLink: matched.ruleLink(tone, d)
       }
     };
@@ -1007,12 +1041,139 @@
     };
   }
 
+  /**
+   * 一句话看懂当下（由系统自动综合温度、红线与跨资产分化，不把拼图留给用户）
+   */
+  function buildPlainOverviewSummary(thermo, strategy) {
+    const d = thermo.derived;
+    const byId = {};
+    thermo.assets.forEach((a) => { byId[a.id] = a; });
+
+    const hotNames = thermo.assets.filter((a) => a.id !== 'bonds_cash' && a.temp >= 65).map((a) => a.name);
+    const coolNames = thermo.assets.filter((a) => a.temp <= 40).map((a) => (a.id === 'bonds_cash' ? '美债/短债' : a.name));
+
+    const parts = [];
+    if (d.us10y >= 4.7 || d.us30y >= 5.0) {
+      parts.push(`美债长端利率突破警戒（10Y ${d.us10y.toFixed(2)}% / 30Y ${d.us30y.toFixed(2)}%）`);
+    } else if (d.vix >= 25) {
+      parts.push(`市场恐慌升温（VIX ${d.vix.toFixed(1)}）`);
+    } else {
+      parts.push(`全局宏观风险温度 ${thermo.globalTemp}°（${thermo.globalZone.label}）`);
+    }
+
+    if (hotNames.length > 0 && coolNames.length > 0) {
+      parts.push(`${hotNames.join('、')}偏热忌追高，而${coolNames.join('、')}具高性价比`);
+    } else if (hotNames.length > 0) {
+      parts.push(`${hotNames.join('、')}整体偏热，宜控仓留足 30% 现金垫`);
+    } else if (coolNames.length > 0) {
+      parts.push(`${coolNames.join('、')}处于偏冷区间，可按金字塔节奏分批配置`);
+    }
+
+    return `${parts.join('，')}。`;
+  }
+
+  /**
+   * 让每条公开数据自己说明自己：输出 4–10 字白话状态标签 + 是否异动/核心锚
+   */
+  function getIndicatorVerdict(key, ind, thermo) {
+    const v = typeof ind.value === 'number' ? ind.value : parseFloat(ind.value);
+    const d = thermo.derived;
+    if (!Number.isFinite(v)) return { text: '参考观测', level: 'flat', isAlert: false, isCore: false };
+
+    switch (key) {
+      case 'us10y':
+        return v >= 4.7
+          ? { text: '已破4.7%警戒线', level: 'alert', isAlert: true, isCore: true }
+          : (v >= 4.4 ? { text: '逼近4.7%警戒', level: 'watch', isAlert: false, isCore: true } : { text: '处于温和区间', level: 'calm', isAlert: false, isCore: true });
+      case 'us30y':
+        return v >= 5.0
+          ? { text: '破5.0%估值杀伤线', level: 'alert', isAlert: true, isCore: true }
+          : (v >= 4.7 ? { text: '逼近5.0%警戒', level: 'watch', isAlert: false, isCore: true } : { text: '长端压力可控', level: 'calm', isAlert: false, isCore: true });
+      case 't10y2y':
+        return v < 0
+          ? { text: '曲线倒挂·紧缩预警', level: 'alert', isAlert: true, isCore: true }
+          : (v <= 0.35 ? { text: '刚解除倒挂·防衰退滞后', level: 'watch', isAlert: false, isCore: true } : { text: '正常正斜率', level: 'calm', isAlert: false, isCore: true });
+      case 'tips10y':
+        return v >= 2.2
+          ? { text: '实际利率极高·债息丰厚', level: 'calm', isAlert: false, isCore: true }
+          : { text: '实际利率适中', level: 'flat', isAlert: false, isCore: true };
+      case 'debt_to_gdp':
+        return v >= 120
+          ? { text: '超120%·主权信用承压', level: 'watch', isAlert: true, isCore: true }
+          : { text: '债务水平可控', level: 'calm', isAlert: false, isCore: false };
+      case 'net_interest_to_gdp':
+        return v >= 3.5
+          ? { text: '利息挤压财政空间', level: 'alert', isAlert: true, isCore: true }
+          : { text: '利息负担尚可', level: 'flat', isAlert: false, isCore: false };
+      case 'spx':
+        return d.spxDrawdown <= -6.5
+          ? { text: `回撤${Math.abs(d.spxDrawdown).toFixed(1)}%·触及左侧首档`, level: 'watch', isAlert: true, isCore: true }
+          : { text: `距高点${d.spxDrawdown.toFixed(1)}%·未触买点`, level: 'flat', isAlert: false, isCore: true };
+      case 'ndx':
+        return d.ndxDrawdown <= -9.0
+          ? { text: `回撤${Math.abs(d.ndxDrawdown).toFixed(1)}%·触发-9%分批观察`, level: 'watch', isAlert: true, isCore: true }
+          : { text: `距高点${d.ndxDrawdown.toFixed(1)}%`, level: 'flat', isAlert: false, isCore: true };
+      case 'spx_pe':
+        return v >= 24
+          ? { text: `估值偏贵 · ERP ${d.spxErp >= 0 ? '+' : ''}${d.spxErp.toFixed(2)}%`, level: 'alert', isAlert: true, isCore: true }
+          : (v <= 18 ? { text: '进入历史强反弹估值区', level: 'calm', isAlert: false, isCore: true } : { text: '估值中性区间', level: 'flat', isAlert: false, isCore: true });
+      case 'csi300':
+        return { text: `股债利差 +${d.csi300Erp.toFixed(2)}% · 股票偏便宜`, level: 'calm', isAlert: false, isCore: true };
+      case 'hsi':
+        return (ind.pct_5y || 50) <= 40
+          ? { text: '5年低分位 · 估值具安全垫', level: 'calm', isAlert: false, isCore: true }
+          : { text: '估值中性观察', level: 'flat', isAlert: false, isCore: true };
+      case 'a_share_turnover_trillion':
+        return v < 1.5
+          ? { text: '低于1.5万亿·存量防守', level: 'alert', isAlert: true, isCore: true }
+          : (v > 2.4 ? { text: '放量过热·防短期拥挤', level: 'watch', isAlert: true, isCore: true } : { text: '1.5万亿上方·流动性健康', level: 'calm', isAlert: false, isCore: true });
+      case 'a_share_limit_down':
+        return v >= 30
+          ? { text: '跌停超30家·恐慌期规避', level: 'alert', isAlert: true, isCore: true }
+          : (v < 10 ? { text: '跌停<10家·恐慌已出清', level: 'calm', isAlert: false, isCore: true } : { text: '局部抛压消化中', level: 'watch', isAlert: false, isCore: true });
+      case 'dxy':
+        return v >= 106
+          ? { text: '强美元·压制全球流动性', level: 'watch', isAlert: true, isCore: true }
+          : { text: '美元温和', level: 'calm', isAlert: false, isCore: true };
+      case 'usdjpy':
+        return d.usdjpyChg20d <= -3.5
+          ? { text: '日元急升·套息平仓警报', level: 'alert', isAlert: true, isCore: true }
+          : (v >= 158 ? { text: '高位防日银干预波动', level: 'watch', isAlert: false, isCore: true } : { text: '汇率平稳', level: 'flat', isAlert: false, isCore: true });
+      case 'vix':
+        return v >= 25
+          ? { text: d.fedCycle === 'hike' ? '加息期恐慌·忌接飞刀' : '恐慌高点·留意左侧', level: 'alert', isAlert: true, isCore: true }
+          : (v < 14 ? { text: '极度自满·防突发回撤', level: 'watch', isAlert: false, isCore: true } : { text: '波动温和正常', level: 'calm', isAlert: false, isCore: true });
+      case 'rsp_vs_spy_60d':
+        return v <= -3
+          ? { text: '宽度变窄·少数巨头独撑', level: 'watch', isAlert: true, isCore: true }
+          : { text: '等权跑赢·市场宽度健康', level: 'calm', isAlert: false, isCore: true };
+      case 'dow_divergence_pct':
+        return v >= 8
+          ? { text: '运输滞后>8%·顶背离预警', level: 'alert', isAlert: true, isCore: true }
+          : { text: '工业运输同步·无背离', level: 'calm', isAlert: false, isCore: false };
+      case 'gold':
+        return { text: `矿企成本底 ${d.goldToAisc.toFixed(2)}倍 · ${d.goldToAisc >= 1.9 ? '偏热勿追' : '合理底仓'}`, level: d.goldToAisc >= 1.9 ? 'watch' : 'calm', isAlert: false, isCore: true };
+      case 'gvz':
+        return v >= 24
+          ? { text: '黄金波动偏高·忌一次性追高', level: 'watch', isAlert: true, isCore: true }
+          : { text: '黄金波动平稳', level: 'flat', isAlert: false, isCore: false };
+      case 'btc':
+        return (ind.dd_52w || 0) <= -25
+          ? { text: '外圈流动性显著失血', level: 'watch', isAlert: true, isCore: true }
+          : { text: '外圈流动性先行正常', level: 'flat', isAlert: false, isCore: true };
+      default:
+        return { text: ind.threshold || '公开基准观测', level: 'flat', isAlert: false, isCore: false };
+    }
+  }
+
   global.MacroEngines = {
     getZone,
     evaluateInstitutionalCalendar,
     computeThermometers,
     evaluateCausalChains,
     analyzeNewsItem,
-    computeStrategy
+    computeStrategy,
+    buildPlainOverviewSummary,
+    getIndicatorVerdict
   };
 })(window);
