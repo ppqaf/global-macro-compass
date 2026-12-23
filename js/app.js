@@ -67,43 +67,119 @@
     return `<svg class="sparkline-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
   }
 
+  function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function themeZoneColor(zoneKey, fallback) {
+    const isLight = currentTheme() === 'light';
+    const map = isLight
+      ? { freeze: '#0284C7', cool: '#0D9488', neutral: '#059669', warm: '#D97706', hot: '#DC2626' }
+      : { freeze: '#38BDF8', cool: '#2DD4BF', neutral: '#10B981', warm: '#F59E0B', hot: '#EF4444' };
+    return map[zoneKey] || fallback;
+  }
+
+  function themeZonePillStyle(zoneKey) {
+    const isLight = currentTheme() === 'light';
+    const styles = isLight
+      ? {
+          freeze: 'background:#E0F2FE;color:#0369A1;',
+          cool: 'background:#CCFBF1;color:#0F766E;',
+          neutral: 'background:#DCFCE7;color:#047857;',
+          warm: 'background:#FEF3C7;color:#B45309;',
+          hot: 'background:#FEE2E2;color:#B91C1C;'
+        }
+      : {
+          freeze: 'background:rgba(56,189,248,0.16);color:#7DD3FC;',
+          cool: 'background:rgba(45,212,191,0.16);color:#5EEAD4;',
+          neutral: 'background:rgba(16,185,129,0.16);color:#6EE7B7;',
+          warm: 'background:rgba(245,158,11,0.16);color:#FCD34D;',
+          hot: 'background:rgba(239,68,68,0.18);color:#FCA5A5;'
+        };
+    return styles[zoneKey] || styles.neutral;
+  }
+
   /**
-   * 渲染半圆双层温度计 SVG（0° 极寒 → 100° 过热）
+   * 渲染无遮挡弧形温度计 SVG（指标圆环位于弧线上，中央大字读数完全独立清爽）
    */
   function renderGlobalGaugeSvg(temp, zone) {
-    const angleDeg = -180 + (temp / 100) * 180; // -180 (left) to 0 (right)
+    const clamped = Math.max(0, Math.min(100, temp));
+    const angleDeg = -180 + (clamped / 100) * 180;
     const rad = (angleDeg * Math.PI) / 180;
-    const cx = 140;
-    const cy = 132;
-    const r = 104;
-    const nx = cx + (r - 18) * Math.cos(rad);
-    const ny = cy + (r - 18) * Math.sin(rad);
+    const cx = 160;
+    const cy = 152;
+    const r = 108;
+
+    const zColor = themeZoneColor(zone.key, zone.color);
+    const isLight = currentTheme() === 'light';
+    const trackBg = isLight ? '#E6DFCE' : '#2A3240';
+    const tickFill = isLight ? '#6B7280' : '#7B879B';
+    const scoreFill = isLight ? '#111827' : '#F3F5F8';
+    const subFill = isLight ? '#6B7280' : '#8B96A8';
+    const dividerStroke = isLight ? '#F6F4EE' : '#121822';
+    const pointerStroke = isLight ? '#111827' : '#F3F5F8';
+    const dotInner = '#FFFFFF';
+    const dotCore = isLight ? '#111827' : '#0B0E14';
+
+    function polar(pct, radius) {
+      const a = ((-180 + pct * 1.8) * Math.PI) / 180;
+      return [cx + radius * Math.cos(a), cy + radius * Math.sin(a)];
+    }
 
     function arcPath(startPct, endPct) {
-      const a1 = ((-180 + startPct * 1.8) * Math.PI) / 180;
-      const a2 = ((-180 + endPct * 1.8) * Math.PI) / 180;
-      const x1 = cx + r * Math.cos(a1);
-      const y1 = cy + r * Math.sin(a1);
-      const x2 = cx + r * Math.cos(a2);
-      const y2 = cy + r * Math.sin(a2);
+      const [x1, y1] = polar(startPct, r);
+      const [x2, y2] = polar(endPct, r);
       return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
     }
 
+    // Indicator thumb sits ON the arc rim + crisp short inward pointer (never touches center text)
+    const tx = cx + r * Math.cos(rad);
+    const ty = cy + r * Math.sin(rad);
+    const p1x = cx + (r - 9) * Math.cos(rad);
+    const p1y = cy + (r - 9) * Math.sin(rad);
+    const p2x = cx + (r - 19) * Math.cos(rad);
+    const p2y = cy + (r - 19) * Math.sin(rad);
+
+    // Subtle ticks at 25% and 75% across the track
+    const [d25x1, d25y1] = polar(25, r - 8);
+    const [d25x2, d25y2] = polar(25, r + 8);
+    const [d75x1, d75y1] = polar(75, r - 8);
+    const [d75x2, d75y2] = polar(75, r + 8);
+
+    const activeArc = clamped > 0.5
+      ? `<path d="${arcPath(0, clamped)}" fill="none" stroke="${zColor}" stroke-width="14" stroke-linecap="round"/>`
+      : '';
+
     return `
-      <svg class="gauge-svg" viewBox="0 0 280 152" role="img" aria-label="全球宏观风险温度计 ${temp}度">
-        <path d="${arcPath(0, 100)}" fill="none" stroke="#1E2532" stroke-width="14" stroke-linecap="round"/>
-        <path d="${arcPath(0, 19.5)}" fill="none" stroke="#38BDF8" stroke-width="14" stroke-linecap="butt" opacity="0.88"/>
-        <path d="${arcPath(20.5, 39.5)}" fill="none" stroke="#2DD4BF" stroke-width="14" stroke-linecap="butt" opacity="0.88"/>
-        <path d="${arcPath(40.5, 59.5)}" fill="none" stroke="#10B981" stroke-width="14" stroke-linecap="butt" opacity="0.88"/>
-        <path d="${arcPath(60.5, 79.5)}" fill="none" stroke="#F59E0B" stroke-width="14" stroke-linecap="butt" opacity="0.88"/>
-        <path d="${arcPath(80.5, 100)}" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="butt" opacity="0.88"/>
-        <!-- Ticks labels -->
-        <text x="20" y="146" fill="#657285" font-size="10" font-family="SF Mono, monospace">0°</text>
-        <text x="132" y="18" fill="#657285" font-size="10" font-family="SF Mono, monospace">50°</text>
-        <text x="242" y="146" fill="#657285" font-size="10" font-family="SF Mono, monospace">100°</text>
-        <!-- Needle -->
-        <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="${zone.color}" stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="${cx}" cy="${cy}" r="7" fill="#0D1117" stroke="${zone.color}" stroke-width="3"/>
+      <svg class="gauge-svg" viewBox="0 0 320 176" role="img" aria-label="全球宏观风险温度计 ${temp}度">
+        <!-- Base track -->
+        <path d="${arcPath(0, 100)}" fill="none" stroke="${trackBg}" stroke-width="14" stroke-linecap="round"/>
+        <!-- Subtle 5-zone tint hint on track -->
+        <path d="${arcPath(0, 20)}" fill="none" stroke="${themeZoneColor('freeze')}" stroke-width="14" stroke-linecap="butt" opacity="0.16"/>
+        <path d="${arcPath(20, 40)}" fill="none" stroke="${themeZoneColor('cool')}" stroke-width="14" stroke-linecap="butt" opacity="0.16"/>
+        <path d="${arcPath(40, 60)}" fill="none" stroke="${themeZoneColor('neutral')}" stroke-width="14" stroke-linecap="butt" opacity="0.16"/>
+        <path d="${arcPath(60, 80)}" fill="none" stroke="${themeZoneColor('warm')}" stroke-width="14" stroke-linecap="butt" opacity="0.16"/>
+        <path d="${arcPath(80, 100)}" fill="none" stroke="${themeZoneColor('hot')}" stroke-width="14" stroke-linecap="butt" opacity="0.16"/>
+        <!-- Active filled arc up to current temperature -->
+        ${activeArc}
+        <!-- Clean 25° / 50° / 75° notch markers -->
+        <line x1="${d25x1.toFixed(1)}" y1="${d25y1.toFixed(1)}" x2="${d25x2.toFixed(1)}" y2="${d25y2.toFixed(1)}" stroke="${dividerStroke}" stroke-width="2"/>
+        <line x1="${d75x1.toFixed(1)}" y1="${d75y1.toFixed(1)}" x2="${d75x2.toFixed(1)}" y2="${d75y2.toFixed(1)}" stroke="${dividerStroke}" stroke-width="2"/>
+        <line x1="${cx}" y1="${cy - r - 10}" x2="${cx}" y2="${cy - r + 12}" stroke="${tickFill}" stroke-width="1.2" stroke-dasharray="2.5 2.5" opacity="0.75"/>
+        <!-- Perimeter tick labels -->
+        <text x="42" y="156" text-anchor="end" fill="${tickFill}" font-size="11" font-family="SF Mono, monospace">0°</text>
+        <text x="72" y="70" text-anchor="end" fill="${tickFill}" font-size="11" font-family="SF Mono, monospace">25°</text>
+        <text x="${cx}" y="24" text-anchor="middle" fill="${tickFill}" font-size="11.5" font-weight="600">50°均衡</text>
+        <text x="248" y="70" text-anchor="start" fill="${tickFill}" font-size="11" font-family="SF Mono, monospace">75°</text>
+        <text x="278" y="156" text-anchor="start" fill="${tickFill}" font-size="11" font-family="SF Mono, monospace">100°</text>
+        <!-- On-arc indicator ring + short inward tick (zero overlap with center number) -->
+        <line x1="${p1x.toFixed(1)}" y1="${p1y.toFixed(1)}" x2="${p2x.toFixed(1)}" y2="${p2y.toFixed(1)}" stroke="${pointerStroke}" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="9.5" fill="${zColor}"/>
+        <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="5.5" fill="${dotInner}"/>
+        <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="2.4" fill="${dotCore}"/>
+        <!-- Center big readout inside open dome -->
+        <text x="${cx}" y="130" text-anchor="middle" fill="${scoreFill}" font-size="44" font-weight="800" font-family="SF Mono, ui-monospace, Menlo, monospace" letter-spacing="-1">${temp}°</text>
+        <text x="${cx}" y="152" text-anchor="middle" fill="${subFill}" font-size="11.5" font-weight="500">全球宏观风险综合温度</text>
       </svg>
     `;
   }
@@ -122,7 +198,7 @@
     if (!txt || !state.market) return;
     const isLive = state.market.fetch_mode === 'hybrid_live_client';
     const ts = state.market.live_refreshed_at || state.market.updated_at;
-    txt.textContent = `${isLive ? '实时直连' : '云端快照'} · ${fmtTimeShort(ts)}`;
+    txt.textContent = `${isLive ? '实时' : '快照'} ${fmtTimeShort(ts)}`;
   }
 
   /* ==================== TAB 1: 双层温度计总览 ==================== */
@@ -134,6 +210,7 @@
 
     const assetCardsHtml = t.assets.map((a) => {
       const expanded = state.expandedAssetId === a.id;
+      const aColor = themeZoneColor(a.zone.key, a.zone.color);
       const metricsHtml = a.keyMetrics.map((km) => `
         <div class="mini-kv">
           <span class="mini-k">${esc(km.label)}</span>
@@ -148,12 +225,12 @@
               <div class="asset-title">${esc(a.name)}</div>
               <div class="asset-sub">${esc(a.subtitle)}</div>
             </div>
-            <div class="asset-temp mono" style="color:${a.zone.color}">${a.temp}°</div>
+            <div class="asset-temp mono" style="color:${aColor}">${a.temp}°</div>
           </div>
           <div class="bar-track" style="margin-top:8px;">
-            <div class="bar-fill" style="width:${a.temp}%;background:${a.zone.color}"></div>
+            <div class="bar-fill" style="width:${a.temp}%;background:${aColor}"></div>
           </div>
-          <span class="asset-action-pill" style="color:${a.action.color}">${esc(a.action.label)} · ${esc(a.zone.short)}</span>
+          <span class="asset-action-pill" style="color:${aColor}">${esc(a.action.label)} · ${esc(a.zone.short)}</span>
           <div class="asset-mini-metrics">${metricsHtml}</div>
           ${expanded ? `<div class="asset-note">${esc(a.note)}</div>` : ''}
         </article>
@@ -162,6 +239,7 @@
 
     const dimsHtml = t.dimensions.map((d) => {
       const isOpen = state.expandedDimId === d.id;
+      const dColor = themeZoneColor(d.zone.key, d.zone.color);
       return `
         <div class="dim-item">
           <div class="dim-header" data-dim-id="${d.id}">
@@ -169,10 +247,10 @@
               <span class="dim-name">${esc(d.name)}</span>
               <span class="dim-weight mono">${d.weight}%</span>
             </div>
-            <span class="dim-score mono" style="color:${d.zone.color}">${d.score}° · ${esc(d.zone.short)}</span>
+            <span class="dim-score mono" style="color:${dColor}">${d.score}° · ${esc(d.zone.short)}</span>
           </div>
           <div class="bar-track">
-            <div class="bar-fill" style="width:${d.score}%;background:${d.zone.color}"></div>
+            <div class="bar-fill" style="width:${d.score}%;background:${dColor}"></div>
           </div>
           <div class="dim-detail">${esc(d.summary)}</div>
           ${isOpen ? `<div class="dim-formula">权重公式：${esc(d.formula)}</div>` : ''}
@@ -180,21 +258,44 @@
       `;
     }).join('');
 
+    const zonePillStyle = themeZonePillStyle(t.globalZone.key);
+    const regimeStatusCls = s.triggeredCount >= 2 ? 'status-alert' : (s.triggeredCount === 1 ? 'status-watch' : 'status-calm');
+    const regimeShort = s.triggeredCount >= 2 ? '防御优先体制' : (t.globalTemp <= 38 ? '左侧布局体制' : '均衡再平衡体制');
+
+    const zoneShortDesc = {
+      freeze: '高安全边际 · 左侧布局区',
+      cool: '估值偏冷 · 分批定投区',
+      neutral: '多空均衡 · 纪律再平衡区',
+      warm: '利率估值偏紧 · 放缓追高区',
+      hot: '过热警戒 · 防御降仓区'
+    }[t.globalZone.key] || t.globalZone.desc;
+
     el.innerHTML = `
       <div class="card-hero">
-        <div class="gauge-wrap">
-          ${renderGlobalGaugeSvg(t.globalTemp, t.globalZone)}
-          <div class="gauge-score mono" style="color:${t.globalZone.color}">${t.globalTemp}°</div>
-          <div class="gauge-label-row">
-            <span class="zone-badge" style="background:${t.globalZone.color}22;color:${t.globalZone.color}">${esc(t.globalZone.label)}</span>
-            <span style="font-size:11.5px;color:var(--text-muted)">0°极寒安全 → 100°过热高危</span>
+        <div class="hero-top-row">
+          <div>
+            <div class="hero-kicker">DUAL-LAYER MACRO THERMOMETER</div>
+            <h2 class="hero-title">双层全球宏观风险温度计</h2>
           </div>
-          <div class="stance-banner">
-            <strong>当前宏观定调：</strong>${esc(s.overallStance)}<br/>
-            <span style="font-size:11.5px;color:var(--text-muted)">
-              已触发红线 <strong class="mono" style="color:${s.triggeredCount > 0 ? '#FCA5A5' : '#6EE7B7'}">${s.triggeredCount}/7</strong> 项 · 活跃传导警报 <strong class="mono">${activeAlerts.length}</strong> 条 · ${esc(t.globalZone.desc)}
-            </span>
+          <span class="regime-pill ${regimeStatusCls}">${regimeShort}</span>
+        </div>
+
+        <div class="gauge-well">
+          <div class="gauge-stage">
+            ${renderGlobalGaugeSvg(t.globalTemp, t.globalZone)}
           </div>
+          <div class="gauge-directions">
+            <span class="gauge-dir-left">← 极寒安全（左侧布局）</span>
+            <span class="gauge-dir-right">过热高危（防御减仓） →</span>
+          </div>
+          <span class="gauge-zone-pill" style="${zonePillStyle}">${esc(t.globalZone.label)} · ${esc(zoneShortDesc)}</span>
+          <div class="gauge-sub-note">
+            已触发风控红线 <strong class="mono" style="color:${s.triggeredCount > 0 ? 'var(--status-alert-fg)' : 'var(--status-calm-fg)'}">${s.triggeredCount}/7</strong> 项 · 活跃传导警报 <strong class="mono" style="color:var(--text-primary)">${activeAlerts.length}</strong> 条
+          </div>
+        </div>
+
+        <div class="stance-banner">
+          <strong>当前宏观定调：</strong>${esc(s.overallStance)}
         </div>
       </div>
 
@@ -287,7 +388,7 @@
       const chg = typeof it.chg_1d === 'number' ? it.chg_1d : null;
       const chgClass = chg === null ? 'chg-flat' : (chg > 0 ? 'chg-up' : (chg < 0 ? 'chg-down' : 'chg-flat'));
       const chgText = chg !== null ? `${chg > 0 ? '+' : ''}${chg.toFixed(2)}% (1D)` : (it.threshold || '');
-      const sparkColor = chg !== null && chg < 0 ? '#F87171' : '#D4AF37';
+      const sparkColor = chg !== null && chg < 0 ? (currentTheme() === 'light' ? '#DC2626' : '#F87171') : (currentTheme() === 'light' ? '#9A7418' : '#D4AF37');
       const sparkHtml = Array.isArray(it.spark) && it.spark.length > 3 ? renderSparkline(it.spark, sparkColor) : '';
 
       return `
@@ -363,7 +464,7 @@
           <div class="stage-node ${isActive ? 'active-stage' : ''}">
             <div class="stage-top">
               <span class="stage-step">${esc(stNode.step)}</span>
-              ${isActive ? '<span style="font-size:10.5px;color:#F3D97E;font-weight:700;">● 当前实时所处环节</span>' : ''}
+              ${isActive ? '<span class="stage-active-tag">● 当前实时所处环节</span>' : ''}
             </div>
             <div class="stage-label">${esc(stNode.label)}</div>
             <div class="stage-detail">${esc(stNode.detail)}</div>
@@ -538,7 +639,7 @@
       <div class="alloc-item">
         <div class="alloc-top">
           <span style="font-size:13px;font-weight:700;">${esc(p.target)}</span>
-          <span class="mono" style="font-size:11.5px;color:#38BDF8;">${esc(p.trigger)}</span>
+          <span class="mono" style="font-size:11.5px;color:var(--c-freeze);">${esc(p.trigger)}</span>
         </div>
         <div class="alloc-rhythm">${esc(p.step)}</div>
       </div>
@@ -636,7 +737,7 @@
     const proxiesHtml = a.publicProxies.map((p) => `
       <div class="audit-card">
         <div><strong>${esc(p.original)}</strong> <span style="color:var(--text-muted)">(${esc(p.sourceDoc)})</span></div>
-        <div style="margin-top:3px;color:#6EE7B7;">公开代理：${esc(p.proxy)}</div>
+        <div style="margin-top:3px;color:var(--c-neutral);font-weight:600;">公开代理：${esc(p.proxy)}</div>
         <div style="margin-top:3px;display:flex;justify-content:space-between;align-items:center;">
           <span style="color:var(--text-muted);font-size:11px;">${esc(p.provider)}</span>
           <a class="verify-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">官方源 ↗</a>
@@ -721,13 +822,39 @@
     }
   }
 
+  function applyTheme(theme, silent) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('gmc_theme_v1', next);
+    } catch {}
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'light' ? '#F7F5F0' : '#080A0D');
+    const sun = document.getElementById('themeIconSun');
+    const moon = document.getElementById('themeIconMoon');
+    // In dark mode show sun icon (click for day mode); in light mode show moon icon (click for night mode)
+    if (sun) sun.style.display = next === 'dark' ? 'block' : 'none';
+    if (moon) moon.style.display = next === 'light' ? 'block' : 'none';
+    if (state.market && state.thermo) {
+      renderAll();
+    }
+    if (!silent) {
+      showToast(next === 'light' ? '已切换至白天纸感模式' : '已切换至夜间终端模式');
+    }
+  }
+
   async function bootstrap() {
+    applyTheme(currentTheme(), true);
+
     // Bind Navigation
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });
 
     document.getElementById('btnLiveRefresh').addEventListener('click', handleOneClickRefresh);
+    document.getElementById('btnThemeToggle').addEventListener('click', () => {
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', false);
+    });
     document.getElementById('btnOpenAudit').addEventListener('click', () => openSheet('sheetAudit'));
     document.getElementById('btnOpenSettings').addEventListener('click', () => openSheet('sheetSettings'));
 
