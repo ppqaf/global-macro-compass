@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-24T15:42:29Z",
+  "updated_at": "2026-12-24T21:18:26Z",
   "fetch_mode": "github_actions_snapshot",
   "sources_health": {
     "yahoo_loaded": 24,
@@ -12,58 +12,58 @@
   },
   "indicators": {
     "us10y": {
-      "value": 5.03,
+      "value": 5.04,
       "unit": "%",
       "label": "美国 10 年期国债收益率",
       "category": "rates",
       "source": "US Treasury Official Curve",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "chg_1d": 0,
       "pct_5y": 75,
       "spark": [],
       "threshold": "4.7% 基差警戒线"
     },
     "us30y": {
-      "value": 5.42,
+      "value": 5.43,
       "unit": "%",
       "label": "美国 30 年期国债收益率",
       "category": "rates",
       "source": "US Treasury Official Curve",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "chg_1d": 0,
       "pct_5y": 78,
       "spark": [],
       "threshold": "5.0% 估值杀伤警戒"
     },
     "us2y": {
-      "value": 4.86,
+      "value": 4.85,
       "unit": "%",
       "label": "美国 2 年期国债收益率",
       "category": "rates",
       "source": "US Treasury Official Curve",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-24"
     },
     "t10y2y": {
-      "value": 0.17,
+      "value": 0.19,
       "unit": "%",
       "label": "美债 10Y−2Y 期限利差",
       "category": "rates",
       "source": "US Treasury (10Y - 2Y)",
       "url": "https://fred.stlouisfed.org/series/T10Y2Y",
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "threshold": "<0 倒挂；刚解除倒挂预警衰退滞后"
     },
     "tips10y": {
-      "value": 2.86,
+      "value": 2.87,
       "unit": "%",
       "label": "美国 10Y TIPS 实际利率",
       "category": "rates",
       "source": "US Treasury Real Yield Curve",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve",
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "threshold": "黄金核心机会成本锚"
     },
     "fedfunds": {
@@ -73,7 +73,7 @@
       "category": "rates",
       "source": "US Treasury 3M Bill (Policy Proxy)",
       "url": "https://fred.stlouisfed.org/series/FEDFUNDS",
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "cycle": "hold"
     },
     "total_debt": {
@@ -124,7 +124,7 @@
       "as_of": "2026-12-24"
     },
     "spx": {
-      "value": 7431.02,
+      "value": 7430.93,
       "unit": "点",
       "label": "标普 500 指数 (SPX)",
       "category": "equities",
@@ -132,7 +132,7 @@
       "url": "https://finance.yahoo.com/quote/%5EGSPC/",
       "as_of": "2026-12-24",
       "chg_1d": 0.71,
-      "chg_20d": 3.46,
+      "chg_20d": 3.45,
       "chg_60d": -2.88,
       "high_52w": 7818.93,
       "dd_52w": -4.96,
@@ -197,25 +197,25 @@
         7349.16,
         7318.07,
         7378.44,
-        7431.02
+        7430.93
       ],
       "symbol": "^GSPC",
       "status": "live"
     },
     "ndx": {
-      "value": 28081.61,
+      "value": 28003.51,
       "unit": "点",
       "label": "纳斯达克 100 (NDX)",
       "category": "equities",
       "source": "Yahoo Finance (^NDX)",
       "url": "https://finance.yahoo.com/quote/%5ENDX/",
       "as_of": "2026-12-24",
-      "chg_1d": 0.78,
-      "chg_20d": 7.81,
-      "chg_60d": -7.65,
+      "chg_1d": 0.5,
+      "chg_20d": 7.51,
+      "chg_60d": -7.91,
       "high_52w": 31224.69,
-      "dd_52w": -10.07,
-      "pct_5y": 80.5,
+      "dd_52w": -10.32,
+      "pct_5y": 80.2,
       "spark": [
         30501.56,
         30807.93,
@@ -276,7 +276,7 @@
         27897.92,
         27528.26,
         27865.04,
-        28081.61
+        28003.51
       ],
       "symbol": "^NDX",
       "status": "live"
@@ -302,7 +302,7 @@
       "threshold": "-6.5% 金字塔首档"
     },
     "ndx_drawdown_52w": {
-      "value": -10.07,
+      "value": -10.32,
       "unit": "%",
       "label": "纳指 100 距 52 周高点回撤",
       "category": "valuation",
@@ -330,7 +330,7 @@
       "as_of": "2026-12-24"
     },
     "spx_chg20d": {
-      "value": 3.46,
+      "value": 3.45,
       "unit": "%",
       "label": "标普 500 近 20 日涨跌",
       "category": "equities",
@@ -701,17 +701,17 @@
       "threshold": ">30 恐慌规避；<10 出清确认"
     },
     "dxy": {
-      "value": 106.0615,
+      "value": 106.1139,
       "unit": "",
       "label": "美元指数 (DXY)",
       "category": "liquidity",
       "source": "Yahoo Finance (DX-Y.NYB)",
       "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
       "as_of": "2026-12-24",
-      "chg_1d": -0.25,
+      "chg_1d": -0.2,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 106.0615,
+      "high_52w": 106.1139,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -719,17 +719,17 @@
       "status": "live"
     },
     "usdjpy": {
-      "value": 161.95,
+      "value": 161.92,
       "unit": "",
       "label": "美元 / 日元 (USD/JPY)",
       "category": "liquidity",
       "source": "Yahoo Finance (JPY=X)",
       "url": "https://finance.yahoo.com/quote/JPY%3DX/",
       "as_of": "2026-12-24",
-      "chg_1d": 0.07,
+      "chg_1d": 0.06,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 161.95,
+      "high_52w": 161.92,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -754,7 +754,7 @@
       "source": "Yahoo Finance (CNY=X)",
       "url": "https://finance.yahoo.com/quote/CNY%3DX/",
       "as_of": "2026-12-24",
-      "chg_1d": -0.38,
+      "chg_1d": 0.0,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
       "high_52w": 6.6785,
@@ -765,18 +765,18 @@
       "status": "live"
     },
     "btc": {
-      "value": 49344.81,
+      "value": 48492.02,
       "unit": "USD",
       "label": "比特币 (外圈流动性先行)",
       "category": "liquidity",
       "source": "Yahoo Finance (BTC-USD)",
       "url": "https://www.coingecko.com/en/coins/bitcoin",
       "as_of": "2026-12-24",
-      "chg_1d": 4.98,
-      "chg_20d": 8.77,
-      "chg_60d": -38.36,
+      "chg_1d": 3.16,
+      "chg_20d": 6.89,
+      "chg_60d": -39.42,
       "high_52w": 86489.73,
-      "dd_52w": -42.95,
+      "dd_52w": -43.93,
       "pct_5y": 22.0,
       "spark": [
         80029.43,
@@ -838,13 +838,13 @@
         44995.41,
         48022.26,
         47005.33,
-        49344.81
+        48492.02
       ],
       "symbol": "BTC-USD",
       "status": "live"
     },
     "btc_chg20d": {
-      "value": 8.77,
+      "value": 6.89,
       "unit": "%",
       "label": "BTC 20 日动量（外圈先行）",
       "category": "liquidity",
@@ -853,18 +853,18 @@
       "as_of": "2026-12-24"
     },
     "iwm": {
-      "value": 268.42,
+      "value": 268.07,
       "unit": "USD",
       "label": "罗素 2000 ETF (小盘流动性)",
       "category": "liquidity",
       "source": "Yahoo Finance (IWM)",
       "url": "https://finance.yahoo.com/quote/IWM/",
       "as_of": "2026-12-24",
-      "chg_1d": 0.62,
-      "chg_20d": 0.24,
-      "chg_60d": -3.02,
+      "chg_1d": 0.49,
+      "chg_20d": 0.1,
+      "chg_60d": -3.15,
       "high_52w": 303.08,
-      "dd_52w": -11.44,
+      "dd_52w": -11.55,
       "pct_5y": 75.3,
       "spark": [
         277.9,
@@ -926,13 +926,13 @@
         267.59,
         265.58,
         266.77,
-        268.42
+        268.07
       ],
       "symbol": "IWM",
       "status": "live"
     },
     "iwm_vs_spy_20d": {
-      "value": -3.31,
+      "value": -3.51,
       "unit": "%",
       "label": "罗素 2000 相对标普 20日超额",
       "category": "liquidity",
@@ -1038,7 +1038,7 @@
       "as_of": "2026-12-23"
     },
     "rsp_vs_spy_60d": {
-      "value": 7.72,
+      "value": 7.75,
       "unit": "%",
       "label": "标普等权(RSP) vs 市值加权(SPY) 60日差",
       "category": "volatility",
@@ -1048,7 +1048,7 @@
       "threshold": "替代 UBS 非 AI 400 衡量市场宽度"
     },
     "dow_divergence_pct": {
-      "value": 2.9,
+      "value": 3.0,
       "unit": "%",
       "label": "道氏工业/运输指数背离度",
       "category": "volatility",
@@ -1067,19 +1067,19 @@
       "as_of": "2026-12-24"
     },
     "gold": {
-      "value": 3654.56,
+      "value": 3653.849,
       "unit": "USD/oz",
       "label": "COMEX 黄金期货 (XAU)",
       "category": "gold",
       "source": "Yahoo Finance (GC=F)",
       "url": "https://finance.yahoo.com/quote/GC%3DF/",
       "as_of": "2026-12-24",
-      "chg_1d": 0.99,
-      "chg_20d": 1.74,
-      "chg_60d": -12.52,
-      "high_52w": 3654.56,
-      "dd_52w": -32.82,
-      "pct_5y": 50.4,
+      "chg_1d": 0.97,
+      "chg_20d": 1.52,
+      "chg_60d": -12.71,
+      "high_52w": 3653.849,
+      "dd_52w": -32.96,
+      "pct_5y": 50.2,
       "spark": [
         382.76,
         380.14,
@@ -1140,13 +1140,13 @@
         331.29,
         329.68,
         331.31,
-        333.14
+        332.44
       ],
       "symbol": "GC=F",
       "status": "live"
     },
     "gold_pct5y": {
-      "value": 50.4,
+      "value": 50.2,
       "unit": "%",
       "label": "金价近 5 年历史分位",
       "category": "gold",
@@ -1155,7 +1155,7 @@
       "as_of": "2026-12-24"
     },
     "gold_chg20d": {
-      "value": 1.74,
+      "value": 1.52,
       "unit": "%",
       "label": "黄金近 20 日涨跌",
       "category": "gold",
@@ -1164,7 +1164,7 @@
       "as_of": "2026-12-24"
     },
     "real_gold": {
-      "value": 1149.2,
+      "value": 1149.0,
       "unit": "指数",
       "label": "实际金价 (名义金价 ÷ US CPI)",
       "category": "gold",
@@ -1173,17 +1173,17 @@
       "as_of": "2026-12-24"
     },
     "silver": {
-      "value": 42.809,
+      "value": 42.83,
       "unit": "USD/oz",
       "label": "COMEX 白银期货",
       "category": "gold",
       "source": "Yahoo Finance (SI=F)",
       "url": "https://finance.yahoo.com/quote/SI%3DF/",
       "as_of": "2026-12-24",
-      "chg_1d": 2.4,
+      "chg_1d": 2.45,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 42.809,
+      "high_52w": 42.83,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -1191,17 +1191,17 @@
       "status": "live"
     },
     "oil": {
-      "value": 80.905,
+      "value": 80.599,
       "unit": "USD/bbl",
       "label": "WTI 原油期货",
       "category": "gold",
       "source": "Yahoo Finance (CL=F)",
       "url": "https://finance.yahoo.com/quote/CL%3DF/",
       "as_of": "2026-12-24",
-      "chg_1d": -0.47,
+      "chg_1d": -0.85,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 80.905,
+      "high_52w": 80.599,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -1209,17 +1209,17 @@
       "status": "live"
     },
     "copper": {
-      "value": 552.145,
+      "value": 551.534,
       "unit": "USD/lb",
       "label": "COMEX 铜期货（通胀第二棒）",
       "category": "gold",
       "source": "Yahoo Finance (HG=F)",
       "url": "https://finance.yahoo.com/quote/HG%3DF/",
       "as_of": "2026-12-24",
-      "chg_1d": 0.91,
+      "chg_1d": 0.8,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 552.145,
+      "high_52w": 551.534,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -1227,7 +1227,7 @@
       "status": "live"
     },
     "gold_oil_ratio": {
-      "value": 45.17,
+      "value": 45.33,
       "unit": "倍",
       "label": "金油比 (黄金 ÷ WTI原油)",
       "category": "gold",
@@ -1315,7 +1315,7 @@
       "status": "live"
     },
     "gold_spx_corr20d": {
-      "value": 0.598,
+      "value": 0.597,
       "unit": "",
       "label": "黄金-标普 20日滚动相关性",
       "category": "gold",
@@ -1324,19 +1324,19 @@
       "as_of": "2026-12-24"
     },
     "tlt": {
-      "value": 79.76,
+      "value": 79.67,
       "unit": "USD",
       "label": "20+年美债 ETF (TLT)",
       "category": "rates",
       "source": "Yahoo Finance (TLT)",
       "url": "https://finance.yahoo.com/quote/TLT/",
       "as_of": "2026-12-24",
-      "chg_1d": -0.16,
-      "chg_20d": -2.23,
-      "chg_60d": 4.22,
+      "chg_1d": -0.28,
+      "chg_20d": -2.34,
+      "chg_60d": 4.1,
       "high_52w": 87.03,
-      "dd_52w": -8.35,
-      "pct_5y": 10.9,
+      "dd_52w": -8.46,
+      "pct_5y": 10.0,
       "spark": [
         76.77,
         76.54,
@@ -1397,7 +1397,7 @@
         79.98,
         79.88,
         79.89,
-        79.76
+        79.67
       ],
       "symbol": "TLT",
       "status": "live"
