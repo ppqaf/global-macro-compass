@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-25T15:43:19Z",
+  "updated_at": "2026-12-25T21:18:53Z",
   "fetch_mode": "github_actions_snapshot",
   "sources_health": {
     "yahoo_loaded": 24,
@@ -719,17 +719,17 @@
       "status": "live"
     },
     "usdjpy": {
-      "value": 161.87,
+      "value": 161.92,
       "unit": "",
       "label": "美元 / 日元 (USD/JPY)",
       "category": "liquidity",
       "source": "Yahoo Finance (JPY=X)",
       "url": "https://finance.yahoo.com/quote/JPY%3DX/",
       "as_of": "2026-12-25",
-      "chg_1d": -0.04,
+      "chg_1d": -0.01,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 161.87,
+      "high_52w": 161.92,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -747,17 +747,17 @@
       "threshold": "≤ -3.5% 套息平仓警报"
     },
     "usdcny": {
-      "value": 6.6809,
+      "value": 6.6808,
       "unit": "",
       "label": "美元 / 人民币 (USD/CNY)",
       "category": "liquidity",
       "source": "Yahoo Finance (CNY=X)",
       "url": "https://finance.yahoo.com/quote/CNY%3DX/",
       "as_of": "2026-12-25",
-      "chg_1d": 0.04,
+      "chg_1d": -0.0,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 6.6809,
+      "high_52w": 6.6808,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -765,18 +765,18 @@
       "status": "live"
     },
     "btc": {
-      "value": 49255.63,
+      "value": 49441.86,
       "unit": "USD",
       "label": "比特币 (外圈流动性先行)",
       "category": "liquidity",
       "source": "Yahoo Finance (BTC-USD)",
       "url": "https://www.coingecko.com/en/coins/bitcoin",
       "as_of": "2026-12-25",
-      "chg_1d": 0.11,
-      "chg_20d": 14.44,
-      "chg_60d": -38.45,
+      "chg_1d": 0.49,
+      "chg_20d": 14.87,
+      "chg_60d": -38.22,
       "high_52w": 86489.73,
-      "dd_52w": -43.05,
+      "dd_52w": -42.83,
       "pct_5y": 23.1,
       "spark": [
         80800.83,
@@ -838,13 +838,13 @@
         48022.26,
         47005.33,
         49201.96,
-        49255.63
+        49441.86
       ],
       "symbol": "BTC-USD",
       "status": "live"
     },
     "btc_chg20d": {
-      "value": 14.44,
+      "value": 14.87,
       "unit": "%",
       "label": "BTC 20 日动量（外圈先行）",
       "category": "liquidity",
