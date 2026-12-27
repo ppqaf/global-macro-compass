@@ -44,23 +44,30 @@
           </div>
         </div>
         <div class="top-actions">
-          <button id="btnLiveRefresh" class="btn-refresh" type="button" aria-label="一键实时更新">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-              <path d="M3 3v5h5" />
-              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-              <path d="M16 16h5v5" />
-            </svg>
-            <span>刷新</span>
+          <button id="btnLiveRefresh" class="btn-refresh" type="button" aria-label="一键实时更新" data-state="idle">
+            <span class="refresh-icon-stack" aria-hidden="true">
+              <svg class="icon-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+              <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline class="check-path" points="4.5 12.5 9.5 17.5 19.5 6.5" />
+              </svg>
+            </span>
+            <span id="refreshLabel">刷新</span>
           </button>
-          <button id="btnThemeToggle" class="btn-icon" type="button" title="切换白天/夜间模式" aria-label="切换白天/夜间模式">
-            <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-            </svg>
-            <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-            </svg>
+          <button id="btnThemeToggle" class="btn-icon btn-theme" type="button" title="切换白天/夜间模式" aria-label="切换白天/夜间模式">
+            <span class="theme-icon-stack" aria-hidden="true">
+              <svg id="themeIconSun" class="theme-svg theme-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+              </svg>
+              <svg id="themeIconMoon" class="theme-svg theme-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+              </svg>
+            </span>
           </button>
           <button id="btnOpenSettings" class="btn-icon" type="button" title="设置与可选AI" aria-label="设置与可选AI">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -74,23 +81,36 @@
 
     <!-- Main Tab Container -->
     <main class="main-content">
-      <section id="tab-overview" class="tab-panel active" aria-label="双层温度计总览"></section>
+      <section id="tab-overview" class="tab-panel active" aria-label="双层温度计总览">
+        <!-- Initial skeleton prevents blank flash before snapshot arrives -->
+        <div class="card-hero skeleton-shell" aria-hidden="true">
+          <div class="skel-line skel-sm" style="width:42%;margin-bottom:8px;"></div>
+          <div class="skel-line skel-lg" style="width:60%;margin-bottom:16px;"></div>
+          <div class="skel-well"></div>
+          <div class="skel-line skel-md" style="width:100%;margin-top:12px;"></div>
+        </div>
+        <div class="asset-grid skeleton-shell" aria-hidden="true">
+          <div class="card skel-card"></div>
+          <div class="card skel-card"></div>
+        </div>
+      </section>
       <section id="tab-data" class="tab-panel" aria-label="全球公开数据看板"></section>
       <section id="tab-chains" class="tab-panel" aria-label="六大跨资产连锁反应沙盘"></section>
       <section id="tab-news" class="tab-panel" aria-label="全球权威财经政策拆解"></section>
       <section id="tab-strategy" class="tab-panel" aria-label="投资建议与风控红线"></section>
     </main>
 
-    <!-- Bottom Tab Navigation -->
+    <!-- Bottom Tab Navigation with Gliding Pill Indicator -->
     <nav class="bottom-nav" aria-label="主导航">
-      <div class="bottom-nav-inner">
-        <button class="nav-btn active" data-tab="overview" type="button">
+      <div class="bottom-nav-inner" style="--tab-idx: 0;">
+        <div class="nav-indicator" id="navIndicator" aria-hidden="true"></div>
+        <button class="nav-btn active" data-tab="overview" data-idx="0" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
           </svg>
           <span>温度总览</span>
         </button>
-        <button class="nav-btn" data-tab="data" type="button">
+        <button class="nav-btn" data-tab="data" data-idx="1" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="20" x2="18" y2="10"/>
             <line x1="12" y1="20" x2="12" y2="4"/>
@@ -98,7 +118,7 @@
           </svg>
           <span>公开数据</span>
         </button>
-        <button class="nav-btn" data-tab="chains" type="button">
+        <button class="nav-btn" data-tab="chains" data-idx="2" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="6" cy="6" r="3"/>
             <circle cx="18" cy="12" r="3"/>
@@ -108,14 +128,14 @@
           </svg>
           <span>连锁传导</span>
         </button>
-        <button class="nav-btn" data-tab="news" type="button">
+        <button class="nav-btn" data-tab="news" data-idx="3" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
             <path d="M10 6h8"/><path d="M10 10h8"/><path d="M10 14h4"/>
           </svg>
           <span>事件拆解</span>
         </button>
-        <button class="nav-btn" data-tab="strategy" type="button">
+        <button class="nav-btn" data-tab="strategy" data-idx="4" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           </svg>
@@ -126,22 +146,28 @@
   </div>
 
   <!-- Sheet 1: 12-Doc Audit & Methodology Drawer -->
-  <div id="sheetAudit" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="auditTitle">
+  <div id="sheetAudit" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="auditTitle" aria-hidden="true">
     <div class="sheet-panel">
-      <div class="sheet-head">
-        <h2 id="auditTitle">方法论与 12 份文档删减审校说明</h2>
-        <button class="btn-icon" data-close-sheet="sheetAudit" type="button" aria-label="关闭">✕</button>
+      <div class="sheet-drag-zone" data-sheet-drag="sheetAudit">
+        <div class="sheet-grabber" aria-hidden="true"><span></span></div>
+        <div class="sheet-head">
+          <h2 id="auditTitle">方法论与 12 份文档删减审校说明</h2>
+          <button class="btn-icon" data-close-sheet="sheetAudit" type="button" aria-label="关闭">✕</button>
+        </div>
       </div>
       <div id="auditBody" class="sheet-body"></div>
     </div>
   </div>
 
   <!-- Sheet 2: Settings (BYOK AI + Optional GitHub Actions Dispatch) -->
-  <div id="sheetSettings" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div id="sheetSettings" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
     <div class="sheet-panel">
-      <div class="sheet-head">
-        <h2 id="settingsTitle">偏好设置与可选增强</h2>
-        <button class="btn-icon" data-close-sheet="sheetSettings" type="button" aria-label="关闭">✕</button>
+      <div class="sheet-drag-zone" data-sheet-drag="sheetSettings">
+        <div class="sheet-grabber" aria-hidden="true"><span></span></div>
+        <div class="sheet-head">
+          <h2 id="settingsTitle">偏好设置与可选增强</h2>
+          <button class="btn-icon" data-close-sheet="sheetSettings" type="button" aria-label="关闭">✕</button>
+        </div>
       </div>
       <div class="sheet-body">
         <p style="margin-top:0;font-size:12px;color:var(--text-secondary);">
@@ -165,24 +191,38 @@
             <label for="cfgAiKey">API Key（填好保存后，新闻卡片自动解锁 AI 按钮）</label>
             <input id="cfgAiKey" class="field-input mono" type="password" placeholder="留空即隐藏 AI 按钮，保持界面纯净" autocomplete="off" />
           </div>
-          <details class="subtle-details">
-            <summary>高级选项：自定义模型名（默认已自动匹配最优模型）</summary>
-            <div class="field-group" style="margin-top:8px;">
-              <input id="cfgAiModel" class="field-input mono" type="text" placeholder="留空自动选 gemini-2.0-flash / deepseek-chat" />
+          <div class="disclosure-box" id="discAiModel">
+            <button class="disclosure-trigger" type="button" aria-expanded="false">
+              <span>高级选项：自定义模型名（默认自动匹配最优模型）</span>
+              <span class="chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div class="collapse-grid">
+              <div class="collapse-inner">
+                <div class="field-group" style="margin:10px 0 2px;">
+                  <input id="cfgAiModel" class="field-input mono" type="text" placeholder="留空自动选 gemini-2.0-flash / deepseek-chat" />
+                </div>
+              </div>
             </div>
-          </details>
+          </div>
         </div>
 
-        <details id="detailsGhActions" class="subtle-details audit-block">
-          <summary>2. 高级：远程手动触发 GitHub 云端全量同步（默认每 4 小时自动跑）</summary>
-          <div style="margin-top:10px;">
-            <div class="field-group">
-              <label for="cfgGhToken">GitHub Token（仅需 actions:write 权限）</label>
-              <input id="cfgGhToken" class="field-input mono" type="password" placeholder="github_pat_..." autocomplete="off" />
+        <div class="disclosure-box audit-block" id="discGhActions">
+          <button class="disclosure-trigger" type="button" aria-expanded="false">
+            <span>2. 高级：远程手动触发 GitHub 云端全量同步（默认每 4 小时自动跑）</span>
+            <span class="chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="collapse-grid">
+            <div class="collapse-inner">
+              <div style="margin-top:10px;">
+                <div class="field-group">
+                  <label for="cfgGhToken">GitHub Token（仅需 actions:write 权限）</label>
+                  <input id="cfgGhToken" class="field-input mono" type="password" placeholder="github_pat_..." autocomplete="off" />
+                </div>
+                <button id="btnTriggerActions" class="btn-secondary" type="button">立即触发云端全量重跑（~30秒）</button>
+              </div>
             </div>
-            <button id="btnTriggerActions" class="btn-secondary" type="button">立即触发云端全量重跑（~30秒）</button>
           </div>
-        </details>
+        </div>
 
         <button id="btnSaveSettings" class="btn-primary" type="button">保存设置到本机</button>
         <button id="btnClearSecrets" class="btn-danger-ghost" type="button" style="display:none;">清除本机已保存密钥</button>
