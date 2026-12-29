@@ -1,132 +1,150 @@
 {
-  "updated_at": "2026-12-29T02:57:18Z",
+  "updated_at": "2026-12-29T12:31:20Z",
   "total": 46,
   "items": [
     {
-      "title": "瑞银：美光NAND转弱明显惟对DRAM信心不变，维持“买入”评级",
-      "summary": "瑞银发表研报指，美光最新业绩指引稳固，对DRAM市场至2028年的信心依然坚定，惟对NAND乐观程度较上次业绩电话会议略为下调，与该行研究一致。该行指出，出口管制及数据中心融资限制似乎令市场出现一些波动，但其他客户(尤其DRAM方面)的上调需求已足以抵销。毛利率在成本上升加剧下仍维持现有水平，意味定价将继续上移，惟升幅放缓。该行认为NAND定价将于2027年中开始回落，DRAM则于2028年初回落，但各代HBM更高的die stacki",
-      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfumfk9798145.d.html",
-      "source": "新浪财经·全球宏观7×24",
-      "source_tier": 2,
-      "lang": "zh",
-      "published_at": "2026-12-29T02:56:08+00:00"
-    },
-    {
-      "title": "印尼JCI指数跌幅扩大至1.6%，矿业股大跌。",
-      "summary": "印尼JCI指数跌幅扩大至1.6%，矿业股大跌。",
-      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfumfk9797652.d.html",
-      "source": "新浪财经·全球宏观7×24",
-      "source_tier": 2,
-      "lang": "zh",
-      "published_at": "2026-12-29T02:55:30+00:00"
-    },
-    {
-      "title": "南航第十四架C919国产大飞机正式入列",
-      "summary": "2026年12月26日11:41，一架尾号为B-659Y的国产大飞机C919从南昌瑶湖机场平稳飞抵广州白云国际机场，标志着南航第十四架C919正式入列。随着春运出行高峰临近，这架全新C919在完成入列相关筹备后，将迅速投入春运航班保障中，进一步加密南航国产大飞机在核心干线上的航班频次。（中国南方航空）",
-      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfumfk9795926.d.html",
-      "source": "新浪财经·全球宏观7×24",
-      "source_tier": 2,
-      "lang": "zh",
-      "published_at": "2026-12-29T02:53:46+00:00"
-    },
-    {
-      "title": "医疗服务板块异动走高，药康生物涨超10%",
-      "summary": "医疗服务板块异动走高，药康生物涨超10%，南模生物、美迪西、百奥赛图、毕得医药、昭衍新药等跟涨。",
-      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfumfk9795041.d.html",
-      "source": "新浪财经·全球宏观7×24",
-      "source_tier": 2,
-      "lang": "zh",
-      "published_at": "2026-12-29T02:52:51+00:00"
-    },
-    {
-      "title": "陈文俊任天翼云科技有限公司总经理",
-      "summary": "中国电信集团公司市场部原总经理陈文俊，已任天翼云科技有限公司总经理。陈文俊，男，1969年生，中共党员，工商管理硕士。历任中国电信江西分公司副总经理，中国电信宁夏分公司总经理，中国电信集团公司市场部总经理。现任天翼云科技有限公司总经理。（人民邮电报）",
-      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfumfn5641249.d.html",
-      "source": "新浪财经·全球宏观7×24",
-      "source_tier": 2,
-      "lang": "zh",
-      "published_at": "2026-12-29T02:51:58+00:00"
-    },
-    {
-      "title": "国产量子模拟器QhubSim-lite开源 速度超越IBM Qiskit Aer",
-      "summary": "中科量枢发布开源国产量子线路模拟器QhubSim lite，面向高难度通用态矢量模拟，打造自主可控国产量子仿真底座。据中科量枢相关负责人介绍，实测50层随机线路单精度场景，AMD MI250X硬件环境下超过IBM Qiskit Aer 3倍，同时适配NVIDIA多款硬件平台。更强的完整版QSim将于2027年一季度上线量枢云。项目源码已发布GitHub。中科量枢2026年3月成立，由中科院计算所量子计算专家孙晓明等联合创办，成立3个",
-      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfumfn5640260.d.html",
-      "source": "新浪财经·全球宏观7×24",
-      "source_tier": 2,
-      "lang": "zh",
-      "published_at": "2026-12-29T02:51:06+00:00"
-    },
-    {
-      "title": "王毅谈中美关系：元首外交是定盘星，相互尊重是稳定锚，实际行动是推进器",
-      "summary": "12月29日，中共中央政治局委员、外交部长王毅在北京出席2026年国际形势与中国外交研讨会开幕式并发表演讲。谈及今年中美元首四次会晤，王毅表示，一年来的实践和进展深刻启示了，发展中美关系，元首外交是定盘星，相互尊重是稳定锚，实际行动是推进器。只要摒弃成见，正视现实，拿出诚意，排除干扰，就可以在务实合作中互利共赢，在良性竞争中彼此成就，在求同存异中妥处分歧，在累积互信中构筑和平，从而为两国人民带来更多福祉，为世界带来正面预期。（澎湃新闻）",
-      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfuexn9923516.d.html",
-      "source": "新浪财经·全球宏观7×24",
-      "source_tier": 2,
-      "lang": "zh",
-      "published_at": "2026-12-29T02:50:37+00:00"
-    },
-    {
-      "title": "边界智控完成超亿元B+轮融资，将杭州落地首个生产基地",
-      "summary": "从边界智控获悉，公司宣布完成超亿元B+轮融资，这也是其年内完成的第二次超亿元融资。本轮由杭实集团及下属杭州低空公司领投、创东方投资旗下深圳亿航东方低空经济产业基金跟投，老股东前海弘晖继续加码。同时，边界智控将在杭州落地首个生产基地。",
-      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfuexq5769465.d.html",
-      "source": "新浪财经·全球宏观7×24",
-      "source_tier": 2,
-      "lang": "zh",
-      "published_at": "2026-12-29T02:49:24+00:00"
-    },
-    {
-      "title": "红枣连续主力合约日内跌3%，现报4915.00元。",
-      "summary": "红枣连续主力合约日内跌3%，现报4915.00元。",
-      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfuexn9921007.d.html",
-      "source": "新浪财经·全球宏观7×24",
-      "source_tier": 2,
-      "lang": "zh",
-      "published_at": "2026-12-29T02:47:59+00:00"
-    },
-    {
-      "title": "韩国科斯达克今年新上市65家 创12年新低",
-      "summary": "韩国交易所12月29日发布的《2026年科斯达克市场新上市现状及主要特征》显示，今年科斯达克市场新上市企业（不含 SPAC）为65家，较去年的84家减少，创2014年（43家）以来12年新低，且自2023年（95家）起连续三年下降。原计划今年在科斯达克上市的16家企业因公募市场低迷和市场波动扩大等原因推迟上市。",
-      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfuexu1972190.d.html",
-      "source": "新浪财经·全球宏观7×24",
-      "source_tier": 2,
-      "lang": "zh",
-      "published_at": "2026-12-29T02:44:30+00:00"
-    },
-    {
-      "title": "摩尔线程发布旗舰级GPU S6000以及超节点C256",
-      "summary": "摩尔线程在MDC 2026上发布新一代旗舰级GPU MTT S6000以及基于其打造的服务器MTT SGX6000H、超节点MTT C256，夸娥（KUAE）十万卡级智算集群方案同步发布，可支撑十万亿参数大模型训练。其中，S6000原生支持FP4至FP64全精度计算，AI算力是上一代S5000的3倍。SGX6000H服务器单机集成16颗芯片，同配置对比下，整机训练性能是上一代SGX5000的5倍。C256超节点单层全互联256颗GPU，",
-      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfuexn9916996.d.html",
-      "source": "新浪财经·全球宏观7×24",
-      "source_tier": 2,
-      "lang": "zh",
-      "published_at": "2026-12-29T02:43:04+00:00"
-    },
-    {
-      "title": "据供应链消息来源称，中国台湾地区部分成熟工艺节点的晶圆代工价格在2027年第一季度可能上涨至多20%。",
-      "summary": "据供应链消息来源称，中国台湾地区部分成熟工艺节点的晶圆代工价格在2027年第一季度可能上涨至多20%。",
-      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfuexq5763496.d.html",
-      "source": "新浪财经·全球宏观7×24",
-      "source_tier": 2,
-      "lang": "zh",
-      "published_at": "2026-12-29T02:42:18+00:00"
-    },
-    {
-      "title": "We fear our 401(k) will run out — so why do we treat our paychecks as infinite?",
-      "summary": "“It’s far easier to live off a pile of money than to wonder if you will even earn that pile.”",
-      "url": "https://www.marketwatch.com/story/we-fear-our-401-k-will-run-out-so-why-do-we-treat-our-paychecks-as-infinite-77c7751f?mod=mw_rss_topstories",
+      "title": "OpenAI may lead the next big wave of IPOs after a historic 2026 on Wall Street",
+      "summary": "Databricks, Lambda AI and Nscale are other potential IPO candidates for 2027.",
+      "url": "https://www.marketwatch.com/story/openai-may-lead-the-next-big-wave-of-ipos-after-a-historic-2026-on-wall-street-f078a2d0?mod=mw_rss_topstories",
       "source": "MarketWatch Top Stories",
       "source_tier": 2,
       "lang": "en",
-      "published_at": "2026-12-29T02:39:00+00:00"
+      "published_at": "2026-12-29T12:30:00+00:00"
     },
     {
-      "title": "The year’s most popular Moneyist letter came from a Walmart worker in his 70s",
-      "summary": "Other popular letters concerned the future of Social Security and a marital dispute over an $8,000 trip to Italy.",
-      "url": "https://www.marketwatch.com/story/the-most-popular-moneyist-column-of-2026-came-from-a-man-in-his-70s-working-at-walmart-f471edcb?mod=mw_rss_topstories",
+      "title": "My brother is broke. My parents are selling him their $850,000 house at a discount. Am I selfish to object?",
+      "summary": "“My father has diabetes, my mother has arthritis, and neither has long-term-care insurance.”",
+      "url": "https://www.marketwatch.com/story/my-brother-is-broke-my-parents-are-selling-him-their-850-000-house-at-a-discount-am-i-selfish-to-object-463404b8?mod=mw_rss_topstories",
       "source": "MarketWatch Top Stories",
       "source_tier": 2,
       "lang": "en",
-      "published_at": "2026-12-29T01:30:00+00:00"
+      "published_at": "2026-12-29T12:30:00+00:00"
+    },
+    {
+      "title": "深科达：首次回购99.41万股，耗资4328.32万元",
+      "summary": "深科达公告，2026年12月29日，公司通过上海证券交易所交易系统以集中竞价交易方式首次回购公司股份99.41万股，占公司总股本9505.63万股的比例为1.0458%，回购成交的最高价为44.48元/股，最低价为42.34元/股，支付的资金总额为人民币4328.32万元（不含交易费用）。本次回购股份全部用于维护公司价值及股东权益，将在披露回购结果暨股份变动公告12个月后采用集中竞价交易方式出售，并在披露回购结果暨股份变动公告后3年内完",
+      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvhme1174728.d.html",
+      "source": "新浪财经·全球宏观7×24",
+      "source_tier": 2,
+      "lang": "zh",
+      "published_at": "2026-12-29T12:28:15+00:00"
+    },
+    {
+      "title": "两位宁德时代生产部门人士说，明年一季度排产预计比今年四季度少 20%，降幅超出了往年春节前后的季节性波动。（晚点）",
+      "summary": "两位宁德时代生产部门人士说，明年一季度排产预计比今年四季度少 20%，降幅超出了往年春节前后的季节性波动。（晚点）",
+      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvhmh1755132.d.html",
+      "source": "新浪财经·全球宏观7×24",
+      "source_tier": 2,
+      "lang": "zh",
+      "published_at": "2026-12-29T12:28:02+00:00"
+    },
+    {
+      "title": "Wall Street took the Cuba strikes in stride. What would it take for a market shock to tip the U.S. into recession?",
+      "summary": "With the 10-year Treasury yield above 5%, economist Mark Zandi puts a number on how much more the economy can take. Plus, how Google got Gemini back in the AI race.",
+      "url": "https://www.marketwatch.com/story/wall-street-took-the-cuba-strikes-in-stride-what-would-it-take-for-a-market-shock-to-tip-the-u-s-into-recession-1e13546a?mod=mw_rss_topstories",
+      "source": "MarketWatch Top Stories",
+      "source_tier": 2,
+      "lang": "en",
+      "published_at": "2026-12-29T12:28:00+00:00"
+    },
+    {
+      "title": "宁德时代：宁家服务24城同步开业，累计完成180城签约",
+      "summary": "12月29日，宁家服务直营体验中心在太原、莆田、苏州、防城港、汕头、湘潭、襄阳、岳阳、益阳、恩施、镇江、连云港、南通、洛阳、商丘、濮阳、驻马店、日照、邢台、沧州、秦皇岛、承德、唐山及印度新德里24座城市同步开业。截至目前，宁家服务已布局1501家服务网点，累计完成180城直营站签约，63家直营站开业。（宁德时代）",
+      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvhma5547591.d.html",
+      "source": "新浪财经·全球宏观7×24",
+      "source_tier": 2,
+      "lang": "zh",
+      "published_at": "2026-12-29T12:26:38+00:00"
+    },
+    {
+      "title": "Dixi Group智库表示，在俄罗斯对能源基础设施发动大规模袭击后，乌克兰12月21日至27日当周电力进口量上升84.7%。",
+      "summary": "Dixi Group智库表示，在俄罗斯对能源基础设施发动大规模袭击后，乌克兰12月21日至27日当周电力进口量上升84.7%。",
+      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvhmh1753949.d.html",
+      "source": "新浪财经·全球宏观7×24",
+      "source_tier": 2,
+      "lang": "zh",
+      "published_at": "2026-12-29T12:26:10+00:00"
+    },
+    {
+      "title": "华尔街2027年融资压力料将持续",
+      "summary": "人工智能投资热潮与巨额联邦财政赤字叠加，今年市场消化了创纪录的3.2万亿美元新增美国企业债、股票以及可转换债券，同时还有4.7万亿美元美国国债。海量债券供给推高利率，压制股价。 即便投资者对AI的态度趋于谨慎，债券供给潮预计在明年仍会延续。 2026年初，投资者原本预期这些大厂会大举投入AI、发行大量债券，但实际发行规模依然超出预期。Dealogic数据显示，Alphabet、亚马逊、Meta、微软、甲骨文、SpaceX 在2026年合",
+      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvhma5546302.d.html",
+      "source": "新浪财经·全球宏观7×24",
+      "source_tier": 2,
+      "lang": "zh",
+      "published_at": "2026-12-29T12:25:03+00:00"
+    },
+    {
+      "title": "国富量子：取得香港两宗核心地块开发权",
+      "summary": "国富量子消息，公司通过公开招标取得香港落马洲河套地区两宗核心地块的开发权。公司拟将河套项目作为创新平台运营，计划以香港为基地，立足未来计算与算力领域，在河套打造集产、学、研、用于一体的国际化量子科技创新平台，重点布局量子教育教学基地、量子应用研发中心及跨区域产业协作枢纽三大功能。",
+      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvhma5546202.d.html",
+      "source": "新浪财经·全球宏观7×24",
+      "source_tier": 2,
+      "lang": "zh",
+      "published_at": "2026-12-29T12:24:51+00:00"
+    },
+    {
+      "title": "中国稀土集团与抚州市举行工作会谈",
+      "summary": "据中国稀土集团消息，近日，中国稀土集团公司党委书记、董事长刘雷云在总部大楼会见抚州市委副书记、市长胡剑飞并举行工作会谈。双方围绕稀土合金研发与产业化路径探索、产业基金协同赋能新材料产业链、畅通产业链供需对接渠道等开展深度交流。集团公司总经理李志辉表示，希望双方进一步探索材料稳供、合金研发与应用等领域的合作路径，携手助力稀土产业提质升级和地方经济高质量发展。胡剑飞表示，希望双方在稀土镁合金中试研发、产业化项目落地及基金合作等方面深化合作，",
+      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvhme1171465.d.html",
+      "source": "新浪财经·全球宏观7×24",
+      "source_tier": 2,
+      "lang": "zh",
+      "published_at": "2026-12-29T12:23:39+00:00"
+    },
+    {
+      "title": "欧盟进口禁令即将生效 俄罗斯LNG运输船罕见在冬季穿越北极海域东行",
+      "summary": "俄罗斯派出一艘液化天然气(LNG)运输船向东穿越北极海域，开启一次罕见的冬季航行，随着欧洲收紧限制措施，此次航行凸显出俄罗斯将燃料出口转向亚洲所面临的挑战。船舶追踪数据显示，Christophe de Margerie号运输船周日在Novatek牵头开发的北极LNG 2项目装载货物，随后沿北方海航道向东航行。",
+      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvhma5544585.d.html",
+      "source": "新浪财经·全球宏观7×24",
+      "source_tier": 2,
+      "lang": "zh",
+      "published_at": "2026-12-29T12:22:31+00:00"
+    },
+    {
+      "title": "延长中科（大连）能源科技股份有限公司创业板IPO审核状态变更为已问询。",
+      "summary": "延长中科（大连）能源科技股份有限公司创业板IPO审核状态变更为已问询。",
+      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvhma5544153.d.html",
+      "source": "新浪财经·全球宏观7×24",
+      "source_tier": 2,
+      "lang": "zh",
+      "published_at": "2026-12-29T12:22:05+00:00"
+    },
+    {
+      "title": "上海亿钶气体股份有限公司创业板IPO审核状态变更为已问询。",
+      "summary": "上海亿钶气体股份有限公司创业板IPO审核状态变更为已问询。",
+      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvhme1170082.d.html",
+      "source": "新浪财经·全球宏观7×24",
+      "source_tier": 2,
+      "lang": "zh",
+      "published_at": "2026-12-29T12:21:48+00:00"
+    },
+    {
+      "title": "索宝蛋白：持股5%以上股东拟协议转让8%股份",
+      "summary": "索宝蛋白公告称，公司持股5%以上一致行动股东济南财金复星惟实股权投资基金合伙企业（有限合伙）、宁波梅山保税港区复星惟盈股权投资基金合伙企业（有限合伙），与宁波农商发展集团有限公司签署《股份转让协议》，合计转让公司1531.67万股股份，占总股本的8.00%，转让价格为16.66元/股，转让总价款合计2.55亿元，资金来源为受让方自有资金。本次转让前转让方合计持股11.26%，转让完成后合计持股3.26%；受让方本次转让前未持股，完成后持",
+      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvhma5543379.d.html",
+      "source": "新浪财经·全球宏观7×24",
+      "source_tier": 2,
+      "lang": "zh",
+      "published_at": "2026-12-29T12:21:03+00:00"
+    },
+    {
+      "title": "奋达科技：拟变更回购股份用途为注销并减少注册资本",
+      "summary": "奋达科技公告称，公司2025年4月审议通过回购股份方案，原用途为实施股权激励计划或员工持股计划，回购方案已实施完毕，累计回购股份1286.30万股，占总股本0.72%，支付总金额7778.52万元。公司拟将该部分回购股份用途变更为注销并减少注册资本，注销完成后总股本将由17.95亿股降至17.82亿股，同时相应修订《公司章程》相关条款。该事项已经董事会审议通过，尚需提交股东会审议。",
+      "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvhme1168951.d.html",
+      "source": "新浪财经·全球宏观7×24",
+      "source_tier": 2,
+      "lang": "zh",
+      "published_at": "2026-12-29T12:20:24+00:00"
+    },
+    {
+      "title": "The race to build self-improving AI has an unconventional contender",
+      "summary": "Ben Goertzel, who helped popularize the concept of artificial general intelligence, believes the next major AI breakthrough could come from outside Big Tech.",
+      "url": "https://www.marketwatch.com/story/the-race-to-build-self-improving-ai-has-an-unconventional-contender-85829861?mod=mw_rss_topstories",
+      "source": "MarketWatch Top Stories",
+      "source_tier": 2,
+      "lang": "en",
+      "published_at": "2026-12-29T12:00:00+00:00"
     },
     {
       "title": "My brother took in our father — now he’s evicting my sisters from our family home. What can I do?",
@@ -135,34 +153,16 @@
       "source": "MarketWatch Top Stories",
       "source_tier": 2,
       "lang": "en",
-      "published_at": "2026-12-29T01:15:00+00:00"
+      "published_at": "2026-12-29T11:30:00+00:00"
     },
     {
-      "title": "Sound smart this holiday season with these conversation starters around AI, wealth and more",
-      "summary": "Worried about awkward silence? Make small talk with the best of MarketWatch.",
-      "url": "https://www.marketwatch.com/story/sound-smart-at-your-holiday-table-with-these-conversation-starters-around-ai-wealth-and-more-0300d163?mod=mw_rss_topstories",
+      "title": "We fear our 401(k)s will run out. So why do we treat our paychecks as infinite?",
+      "summary": "“It’s far easier to live off a pile of money than to wonder if you will even earn that pile.”",
+      "url": "https://www.marketwatch.com/story/we-fear-our-401-k-will-run-out-so-why-do-we-treat-our-paychecks-as-infinite-77c7751f?mod=mw_rss_topstories",
       "source": "MarketWatch Top Stories",
       "source_tier": 2,
       "lang": "en",
-      "published_at": "2026-12-29T00:50:00+00:00"
-    },
-    {
-      "title": "Trump calls the Fed America’s biggest enemy. Here’s why — and why he can’t stop rate hikes.",
-      "summary": "President Donald Trump says the biggest danger to the U.S. is the Federal Reserve. But is anyone listening? Wall Street has tuned out the president’s attacks, and Democrats are vowing to block any Trump moves to exert influence.",
-      "url": "https://www.marketwatch.com/story/trump-calls-the-fed-americas-biggest-enemy-heres-why-and-why-he-cant-stop-rate-hikes-4ae8f598?mod=mw_rss_topstories",
-      "source": "MarketWatch Top Stories",
-      "source_tier": 2,
-      "lang": "en",
-      "published_at": "2026-12-28T20:59:00+00:00"
-    },
-    {
-      "title": "Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears",
-      "summary": "Nearly all Gulf Coast energy exports must squeeze past Cuba to reach global markets — any disruption could cause a supply glut",
-      "url": "https://www.marketwatch.com/story/this-map-shows-why-the-strike-on-cuba-is-rattling-the-natural-gas-market-700f55bd?mod=mw_rss_topstories",
-      "source": "MarketWatch Top Stories",
-      "source_tier": 2,
-      "lang": "en",
-      "published_at": "2026-12-28T20:55:00+00:00"
+      "published_at": "2026-12-29T11:15:00+00:00"
     },
     {
       "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",

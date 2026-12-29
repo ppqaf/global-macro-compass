@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-29T02:57:18Z",
+  "updated_at": "2026-12-29T12:31:20Z",
   "fetch_mode": "github_actions_snapshot",
   "sources_health": {
     "yahoo_loaded": 24,
@@ -339,16 +339,16 @@
       "as_of": "2026-12-28"
     },
     "csi300": {
-      "value": 3908.76,
+      "value": 3912.01,
       "unit": "点",
       "label": "沪深 300 指数",
       "category": "cn_hk",
       "source": "腾讯财经 / Yahoo (000300.SS)",
       "url": "https://finance.yahoo.com/quote/000300.SS/",
       "as_of": "2026-12-29",
-      "chg_1d": 0.23,
-      "pct_5y": 30.4,
-      "dd_52w": -22.74,
+      "chg_1d": 0.31,
+      "pct_5y": 30.6,
+      "dd_52w": -22.68,
       "spark": [
         4357.62,
         4310.28,
@@ -409,11 +409,11 @@
         3929.5,
         3902.84,
         3899.96,
-        3908.88
+        3912.01
       ]
     },
     "csi300_pe": {
-      "value": 13.16,
+      "value": 13.18,
       "unit": "x",
       "label": "沪深 300 市盈率 (PE)",
       "category": "cn_hk",
@@ -422,7 +422,7 @@
       "as_of": "2026-12-29"
     },
     "csi300_pct5y": {
-      "value": 30.4,
+      "value": 30.6,
       "unit": "%",
       "label": "沪深 300 近 5 年价格分位",
       "category": "cn_hk",
@@ -431,19 +431,19 @@
       "as_of": "2026-12-29"
     },
     "csi1000": {
-      "value": 5932.74,
+      "value": 5933.72,
       "unit": "点",
       "label": "中证 1000 指数",
       "category": "cn_hk",
       "source": "Yahoo Finance (000852.SS)",
       "url": "https://finance.yahoo.com/quote/000852.SS/",
       "as_of": "2026-12-29",
-      "chg_1d": 0.59,
-      "chg_20d": -4.24,
-      "chg_60d": -19.01,
+      "chg_1d": 0.61,
+      "chg_20d": -4.22,
+      "chg_60d": -19.0,
       "high_52w": 8955.45,
-      "dd_52w": -33.75,
-      "pct_5y": 23.1,
+      "dd_52w": -33.74,
+      "pct_5y": 23.0,
       "spark": [
         7298.82,
         7138.58,
@@ -504,25 +504,25 @@
         6064.37,
         5930.48,
         5897.71,
-        5932.74
+        5933.72
       ],
       "symbol": "000852.SS",
       "status": "live"
     },
     "chinext": {
-      "value": 2213.35,
+      "value": 2199.48,
       "unit": "点",
       "label": "创业板指",
       "category": "cn_hk",
       "source": "Yahoo Finance (399006.SZ)",
       "url": "https://finance.yahoo.com/quote/399006.SZ/",
       "as_of": "2026-12-29",
-      "chg_1d": 0.86,
-      "chg_20d": -10.36,
-      "chg_60d": -29.57,
+      "chg_1d": 0.23,
+      "chg_20d": -10.92,
+      "chg_60d": -30.01,
       "high_52w": 4371.99,
-      "dd_52w": -49.37,
-      "pct_5y": 38.5,
+      "dd_52w": -49.69,
+      "pct_5y": 35.6,
       "spark": [
         3135.28,
         3036.66,
@@ -583,22 +583,22 @@
         2238.04,
         2189.33,
         2194.4,
-        2213.35
+        2199.48
       ],
       "symbol": "399006.SZ",
       "status": "live"
     },
     "hsi": {
-      "value": 22611.68,
+      "value": 22496.09,
       "unit": "点",
       "label": "恒生指数 (HSI)",
       "category": "cn_hk",
       "source": "腾讯财经 / Yahoo (^HSI)",
       "url": "https://finance.yahoo.com/quote/%5EHSI/",
       "as_of": "2026-12-29",
-      "chg_1d": 1.02,
-      "pct_5y": 33.7,
-      "dd_52w": -19.17,
+      "chg_1d": 0.5,
+      "pct_5y": 32.8,
+      "dd_52w": -19.57,
       "spark": [
         24040.34,
         24280.56,
@@ -659,11 +659,11 @@
         22593.49,
         22697.41,
         22383.55,
-        22606.15
+        22496.09
       ]
     },
     "hsi_pct5y": {
-      "value": 33.7,
+      "value": 32.8,
       "unit": "%",
       "label": "恒生指数近 5 年价格分位",
       "category": "cn_hk",
@@ -681,7 +681,7 @@
       "as_of": "2026-12-29"
     },
     "a_share_turnover_trillion": {
-      "value": 0.62,
+      "value": 1.16,
       "unit": "万亿元",
       "label": "A 股两市日成交额",
       "category": "cn_hk",
@@ -691,7 +691,7 @@
       "threshold": "1.5 万亿分水岭（文档05）"
     },
     "a_share_limit_down": {
-      "value": 8.0,
+      "value": 28.0,
       "unit": "家",
       "label": "A 股跌停家数（恐慌出清标尺）",
       "category": "cn_hk",
@@ -701,17 +701,17 @@
       "threshold": ">30 恐慌规避；<10 出清确认"
     },
     "dxy": {
-      "value": 106.4146,
+      "value": 106.4176,
       "unit": "",
       "label": "美元指数 (DXY)",
       "category": "liquidity",
       "source": "Yahoo Finance (DX-Y.NYB)",
       "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
       "as_of": "2026-12-29",
-      "chg_1d": -0.02,
+      "chg_1d": -0.01,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 106.4146,
+      "high_52w": 106.4176,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -719,17 +719,17 @@
       "status": "live"
     },
     "usdjpy": {
-      "value": 162.7,
+      "value": 162.75,
       "unit": "",
       "label": "美元 / 日元 (USD/JPY)",
       "category": "liquidity",
       "source": "Yahoo Finance (JPY=X)",
       "url": "https://finance.yahoo.com/quote/JPY%3DX/",
       "as_of": "2026-12-29",
-      "chg_1d": -0.03,
+      "chg_1d": 0.0,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 162.7,
+      "high_52w": 162.75,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -747,17 +747,17 @@
       "threshold": "≤ -3.5% 套息平仓警报"
     },
     "usdcny": {
-      "value": 6.6731,
+      "value": 6.6721,
       "unit": "",
       "label": "美元 / 人民币 (USD/CNY)",
       "category": "liquidity",
       "source": "Yahoo Finance (CNY=X)",
       "url": "https://finance.yahoo.com/quote/CNY%3DX/",
       "as_of": "2026-12-29",
-      "chg_1d": -0.13,
+      "chg_1d": -0.15,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 6.6731,
+      "high_52w": 6.6721,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -765,18 +765,18 @@
       "status": "live"
     },
     "btc": {
-      "value": 48817.02,
+      "value": 48349.31,
       "unit": "USD",
       "label": "比特币 (外圈流动性先行)",
       "category": "liquidity",
       "source": "Yahoo Finance (BTC-USD)",
       "url": "https://www.coingecko.com/en/coins/bitcoin",
       "as_of": "2026-12-29",
-      "chg_1d": -0.35,
-      "chg_20d": -3.19,
-      "chg_60d": -36.83,
+      "chg_1d": -1.31,
+      "chg_20d": -4.12,
+      "chg_60d": -37.43,
       "high_52w": 86489.73,
-      "dd_52w": -43.56,
+      "dd_52w": -44.1,
       "pct_5y": 22.0,
       "spark": [
         77520.89,
@@ -838,13 +838,13 @@
         49303.16,
         49237.52,
         48988.81,
-        48817.02
+        48349.31
       ],
       "symbol": "BTC-USD",
       "status": "live"
     },
     "btc_chg20d": {
-      "value": -3.19,
+      "value": -4.12,
       "unit": "%",
       "label": "BTC 20 日动量（外圈先行）",
       "category": "liquidity",
@@ -1067,17 +1067,17 @@
       "as_of": "2026-12-29"
     },
     "gold": {
-      "value": 3623.723,
+      "value": 3602.936,
       "unit": "USD/oz",
       "label": "COMEX 黄金期货 (XAU)",
       "category": "gold",
       "source": "Yahoo Finance (GC=F)",
       "url": "https://finance.yahoo.com/quote/GC%3DF/",
       "as_of": "2026-12-29",
-      "chg_1d": 0.57,
+      "chg_1d": -0.0,
       "chg_20d": -1.61,
       "chg_60d": -14.04,
-      "high_52w": 3623.723,
+      "high_52w": 3602.936,
       "dd_52w": -33.65,
       "pct_5y": 49.1,
       "spark": [
@@ -1164,7 +1164,7 @@
       "as_of": "2026-12-29"
     },
     "real_gold": {
-      "value": 1139.5,
+      "value": 1133.0,
       "unit": "指数",
       "label": "实际金价 (名义金价 ÷ US CPI)",
       "category": "gold",
@@ -1173,17 +1173,17 @@
       "as_of": "2026-12-29"
     },
     "silver": {
-      "value": 42.504,
+      "value": 42.733,
       "unit": "USD/oz",
       "label": "COMEX 白银期货",
       "category": "gold",
       "source": "Yahoo Finance (SI=F)",
       "url": "https://finance.yahoo.com/quote/SI%3DF/",
       "as_of": "2026-12-29",
-      "chg_1d": 1.46,
+      "chg_1d": 2.0,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 42.504,
+      "high_52w": 42.733,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -1191,17 +1191,17 @@
       "status": "live"
     },
     "oil": {
-      "value": 80.826,
+      "value": 79.895,
       "unit": "USD/bbl",
       "label": "WTI 原油期货",
       "category": "gold",
       "source": "Yahoo Finance (CL=F)",
       "url": "https://finance.yahoo.com/quote/CL%3DF/",
       "as_of": "2026-12-29",
-      "chg_1d": 1.17,
+      "chg_1d": 0.01,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 80.826,
+      "high_52w": 79.895,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -1209,17 +1209,17 @@
       "status": "live"
     },
     "copper": {
-      "value": 549.316,
+      "value": 549.37,
       "unit": "USD/lb",
       "label": "COMEX 铜期货（通胀第二棒）",
       "category": "gold",
       "source": "Yahoo Finance (HG=F)",
       "url": "https://finance.yahoo.com/quote/HG%3DF/",
       "as_of": "2026-12-29",
-      "chg_1d": 0.73,
+      "chg_1d": 0.74,
       "chg_20d": 0.0,
       "chg_60d": 0.0,
-      "high_52w": 549.316,
+      "high_52w": 549.37,
       "dd_52w": 0.0,
       "pct_5y": 50.0,
       "spark": [],
@@ -1227,7 +1227,7 @@
       "status": "live"
     },
     "gold_oil_ratio": {
-      "value": 44.83,
+      "value": 45.1,
       "unit": "倍",
       "label": "金油比 (黄金 ÷ WTI原油)",
       "category": "gold",
