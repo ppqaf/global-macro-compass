@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-01T12:48:22Z",
+  "updated_at": "2027-01-01T22:15:03Z",
   "fetch_mode": "github_actions_snapshot",
   "sources_health": {
     "yahoo_loaded": 24,
@@ -765,19 +765,19 @@
       "status": "live"
     },
     "btc": {
-      "value": 49386.5,
+      "value": 47757.5,
       "unit": "USD",
       "label": "比特币 (外圈流动性先行)",
       "category": "liquidity",
       "source": "Yahoo Finance (BTC-USD)",
       "url": "https://www.coingecko.com/en/coins/bitcoin",
       "as_of": "2027-01-01",
-      "chg_1d": 0.11,
-      "chg_20d": 3.72,
-      "chg_60d": -35.62,
+      "chg_1d": -3.19,
+      "chg_20d": 0.3,
+      "chg_60d": -37.74,
       "high_52w": 86489.73,
-      "dd_52w": -42.9,
-      "pct_5y": 28.6,
+      "dd_52w": -44.78,
+      "pct_5y": 20.9,
       "spark": [
         77384.59,
         80442.71,
@@ -838,13 +838,13 @@
         48039.53,
         49962.03,
         49330.54,
-        49386.5
+        47757.5
       ],
       "symbol": "BTC-USD",
       "status": "live"
     },
     "btc_chg20d": {
-      "value": 3.72,
+      "value": 0.3,
       "unit": "%",
       "label": "BTC 20 日动量（外圈先行）",
       "category": "liquidity",
